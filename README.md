@@ -22,7 +22,9 @@ npm run preview   # serve the build
 
 ## Editing content
 
-Almost all text lives in [`src/data.js`](src/data.js): profile, stack, stats, projects (and their case studies), open source, experience, skills, timeline.
+Almost all text lives in [`src/data.js`](src/data.js): profile, stack, stats, projects (and their case studies), open source, experience, education, skills, timeline.
+
+Project facts come from each repo's README, experience and education from my LinkedIn, and open-source numbers from the GitHub API.
 
 Refresh the merged-PR list (needs the GitHub CLI, logged in):
 
