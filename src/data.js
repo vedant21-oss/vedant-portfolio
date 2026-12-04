@@ -307,24 +307,43 @@ export const experience = [
   },
 ];
 
+// big = the large outlined label on each card
 export const education = [
-  { when: '2025 — 2029', title: 'B.Tech, Computer Science (AI & DS)', place: 'NxtWave Institute of Advanced Technologies (NIAT) · Ajeenkya DY Patil University' },
-  { when: 'Mar — Jun 2026', title: 'Code in Place · Python', place: 'Stanford University' },
-  { when: 'School', title: 'School of Scholars', place: 'Nagpur' },
+  { big: '2025—29', when: '2025 — 2029', title: 'B.Tech, Computer Science (AI & DS)', place: 'NxtWave Institute of Advanced Technologies (NIAT) · Ajeenkya DY Patil University', current: true },
+  { big: '2026', when: 'Mar — Jun 2026', title: 'Code in Place · Python', place: 'Stanford University' },
+  { big: 'School', when: 'School', title: 'School of Scholars', place: 'Nagpur' },
 ];
 
 export const recognition = {
+  // From LinkedIn Honors & awards. photos: optional list of image paths in /public/awards/
   awards: [
-    'Central India Hackathon 3.0 · Finalist',
-    'Direct ticket to the GRIT 2026–27 finale',
-    'Leadership Excellence Award',
-    'Cyber Minister, School Cabinet Award',
+    {
+      title: 'Direct ticket to the GRIT 2026–27 finale',
+      issuer: 'NIAT', date: 'Nov 2026',
+      body: 'Recognized by NIAT for my open-source contributions with a direct ticket to the GRIT finale, skipping every qualifying round.',
+    },
+    {
+      title: 'Leadership Excellence Award',
+      issuer: 'NIAT × Ajeenkya DY Patil University', date: 'Aug 2026',
+      body: 'For taking initiative, empowering others and collaborating to create real impact through leadership, learning and technology.',
+    },
+    {
+      title: 'Central India Hackathon 3.0 finalist',
+      issuer: 'SCET Nagpur', date: 'Jan 2026',
+      body: 'Led my team through the shortlisting rounds to the finals of a national 24-hour hackathon built around the UN Sustainable Development Goals.',
+    },
+    {
+      title: 'Cyber Minister',
+      issuer: 'School Cabinet Award', date: '',
+      body: '',
+    },
   ],
+  // mark = short text in the middle of each round badge
   certifications: [
-    'Appian AI Application Challenge 2026',
-    'Deloitte Australia · Cyber Job Simulation',
-    'Google certifications',
-    'AI For All · AI Aware & AI Appreciate badges',
+    { mark: 'Appian', name: 'AI Application Challenge 2026' },
+    { mark: 'Deloitte', name: 'Cyber Job Simulation · Australia' },
+    { mark: 'Google', name: 'Google certifications' },
+    { mark: 'AI4All', name: 'AI Aware & AI Appreciate badges' },
   ],
   communities: ['GDG Pune', 'GDG Cloud Mumbai', 'GDG Cloud Nagpur', 'GDG Cloud San Francisco', 'Kaggle', 'Google Cloud & NVIDIA community'],
 };

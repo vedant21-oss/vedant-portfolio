@@ -101,11 +101,49 @@ function render() {
     .join('');
 
   $('#edu-list').innerHTML = education
-    .map((e) => `<li><span class="mono">${esc(e.when)}</span><b>${esc(e.title)}</b><span>${esc(e.place)}</span></li>`)
+    .map((e) => `
+      <article class="edu-card${e.current ? ' edu-card--main' : ''}">
+        <span class="edu-card__big display" aria-hidden="true">${esc(e.big)}</span>
+        <div class="edu-card__body">
+          <p class="edu-card__when mono">${esc(e.when)}${e.current ? ' · Current' : ''}</p>
+          <h3 class="edu-card__title display">${esc(e.title)}</h3>
+          <p class="edu-card__place">${esc(e.place)}</p>
+        </div>
+      </article>`)
     .join('');
-  $('#awards-list').innerHTML = recognition.awards.map((a) => `<li>${esc(a)}</li>`).join('');
-  $('#certs-list').innerHTML = recognition.certifications.map((c) => `<li>${esc(c)}</li>`).join('');
-  $('#community-list').innerHTML = recognition.communities.map((c) => `<span class="chip">${esc(c)}</span>`).join('');
+
+  $('#awards-list').innerHTML = recognition.awards
+    .map((a, i) => `
+      <li class="award">
+        <span class="award__num display">${pad(i + 1)}</span>
+        <span class="award__text">
+          <b>${esc(a.title)}</b>
+          <span class="mono">${esc([a.issuer, a.date].filter(Boolean).join(' · '))}</span>
+          ${a.body ? `<span class="award__body">${esc(a.body)}</span>` : ''}
+          ${a.photos?.length ? `<span class="award__photos">${a.photos.map((src) => `<img src="${esc(src)}" alt="${esc(a.title)}" loading="lazy" />`).join('')}</span>` : ''}
+        </span>
+        <span class="award__star" aria-hidden="true">✦</span>
+      </li>`)
+    .join('');
+
+  // round seals with text running around the edge, like the hero's DEV badge
+  $('#certs-list').innerHTML = recognition.certifications
+    .map((c, i) => `
+      <div class="seal">
+        <div class="seal__disc">
+          <svg class="seal__ring" viewBox="0 0 100 100" aria-hidden="true">
+            <defs><path id="seal-ring-${i}" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs>
+            <text><textPath href="#seal-ring-${i}" textLength="236">CERTIFIED ✦ VEDANT MALODE ✦ ${new Date().getFullYear()} ✦ </textPath></text>
+          </svg>
+          <span class="seal__mark display">${esc(c.mark)}</span>
+        </div>
+        <p class="seal__name">${esc(c.name)}</p>
+      </div>`)
+    .join('');
+
+  // two copies so the marquee loops seamlessly
+  const pills = recognition.communities.map((c) => `<span class="pill-marquee__item">${esc(c)}</span>`).join('');
+  $('#community-list').innerHTML = pills + pills;
 
   $('#process-list').insertAdjacentHTML(
     'beforeend',
@@ -365,6 +403,33 @@ function workScroll() {
   });
 }
 
+function recognitionMotion() {
+  // education cards rise in with a slight tilt that settles
+  gsap.from('.edu-card', {
+    y: 90, rotation: (i) => (i - 1) * 4, opacity: 0, stagger: 0.12, duration: 1.2, ease: 'expo.out',
+    scrollTrigger: { trigger: '.edu-cards', start: 'top 85%' },
+  });
+  // the big outlined labels drift sideways as you scroll past
+  $$('.edu-card__big').forEach((big, i) =>
+    gsap.fromTo(big, { xPercent: i % 2 ? 12 : -12 }, {
+      xPercent: i % 2 ? -12 : 12, ease: 'none',
+      scrollTrigger: { trigger: '.edu-cards', start: 'top bottom', end: 'bottom top', scrub: true },
+    })
+  );
+  gsap.from('.award', {
+    x: -50, opacity: 0, stagger: 0.1, duration: 1, ease: 'expo.out',
+    scrollTrigger: { trigger: '.awards', start: 'top 85%' },
+  });
+  gsap.from('.seal__disc', {
+    scale: 0, rotation: -120, stagger: 0.12, duration: 1.1, ease: 'back.out(1.8)',
+    scrollTrigger: { trigger: '.seals', start: 'top 85%' },
+  });
+  gsap.from('.seal__name', {
+    y: 16, opacity: 0, stagger: 0.12, duration: 0.8, ease: 'expo.out', delay: 0.3,
+    scrollTrigger: { trigger: '.seals', start: 'top 85%' },
+  });
+}
+
 function ossRows() {
   $$('.oss__row, .exp').forEach((row) =>
     gsap.from(row.children, {
@@ -426,6 +491,7 @@ if (!reduceMotion) {
   statRows();
   workScroll();
   ossRows();
+  recognitionMotion();
   processSteps();
   contact();
   $$('.hero .pill').forEach((p) => magnetic(p, 0.3));
