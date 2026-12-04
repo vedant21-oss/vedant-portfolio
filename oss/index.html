@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open-source log — Vedant Malode</title>
+    <meta name="description" content="Every merged pull request Vedant Malode has landed in open source: OpenTelemetry, Sugar Labs, KitOps and more." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='50' fill='%23cb450c'/><text x='50' y='66' font-size='46' text-anchor='middle' font-family='Arial Black' fill='%23111'>V</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      try { if (sessionStorage.getItem('pt')) document.documentElement.classList.add('pt-in'); } catch (e) {}
+    </script>
+  </head>
+  <body class="page-oss">
+    <div class="pt" aria-hidden="true"><span class="pt__logo">VEDANT<sup>®</sup></span></div>
+    <header class="header"></header>
+
+    <main id="top">
+      <section class="log-hero">
+        <div class="cs-hero__meta mono">
+          <a href="/#oss" class="cs-back">← Back home</a>
+          <span>Pulled from GitHub</span>
+        </div>
+        <h1 class="log-hero__title display"><span class="split">Open-source log</span></h1>
+        <div class="log-stats" data-log-stats></div>
+        <p class="log-hero__copy">
+          Every pull request of mine that maintainers have merged upstream, newest first.
+          Mostly Go toolchain work in OpenTelemetry, audio and i18n fixes in Sugar Labs' Music Blocks,
+          and reliability fixes in CNCF's KitOps.
+        </p>
+      </section>
+
+      <section class="log">
+        <div class="log__filters" role="toolbar" aria-label="Filter by project" data-log-filters></div>
+        <div class="log__list" data-log-list aria-live="polite"></div>
+      </section>
+
+      <section class="contact" data-mini-footer></section>
+    </main>
+
+    <script type="module" src="/src/oss.js"></script>
+  </body>
+</html>

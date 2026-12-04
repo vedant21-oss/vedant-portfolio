@@ -1,0 +1,453 @@
+import { Draggable } from 'gsap/Draggable';
+import { InertiaPlugin } from 'gsap/InertiaPlugin';
+import {
+  initShell, gsap, ScrollTrigger, sfx, $, $$, esc, pad, reduceMotion,
+  splitChars, magnetic, reveals, navigate, scrollToTarget,
+} from './shell.js';
+import {
+  profile, stack, stats, projects, openSource, alsoContributed, experience, process,
+  education, recognition,
+} from './data.js';
+
+gsap.registerPlugin(Draggable, InertiaPlugin);
+
+/* ───────────────────────── Render ───────────────────────── */
+
+function render() {
+  $('[data-status]').textContent = profile.status;
+  $('[data-intro]').textContent = profile.intro;
+  $('[data-project-count]').textContent = pad(projects.length);
+  $('[data-year]').textContent = new Date().getFullYear();
+
+  $('#stack-list').innerHTML = stack
+    .map(
+      (s, i) => `
+      <div class="stack__row">
+        <span class="stack__num">${pad(i + 1)}</span>
+        <div>
+          <h3 class="stack__name display">${esc(s.name)}</h3>
+          <p class="stack__desc">${esc(s.desc)}</p>
+        </div>
+        <div class="chips">${s.tools.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div>
+      </div>`
+    )
+    .join('');
+
+  $('#stats-list').innerHTML = stats
+    .map(
+      (s) => `
+      <div class="stat">
+        <span class="stat__label">${esc(s.label)}</span>
+        <span class="stat__from">0 →</span>
+        <span class="stat__box"><span class="stat__num" data-value="${s.value}">${s.value}</span></span>
+      </div>`
+    )
+    .join('');
+
+  $('#work-track').innerHTML =
+    projects
+      .map(
+        (p, i) => `
+      <article class="card card--${p.color}" data-href="/project/?p=${p.slug}" data-cursor="View">
+        <div class="card__meta mono"><span>${pad(i + 1)} — ${esc(p.year)}</span><span>${esc(p.tag)}</span></div>
+        <div class="card__media"><img src="${esc(p.image)}" alt="Screenshot of ${esc(p.title)}" loading="lazy" width="1440" height="900" /></div>
+        <h3 class="card__title"><a href="/project/?p=${p.slug}">${esc(p.title)}</a></h3>
+        <p class="card__desc">${esc(p.desc)}</p>
+        <div class="card__foot">
+          <div class="card__tags mono">${p.stack.slice(0, 4).map((t) => `<span>${esc(t)}</span>`).join('')}</div>
+          <div class="card__links mono">
+            <a href="/project/?p=${p.slug}">Case study →</a>
+            ${p.live ? `<a href="${esc(p.live)}" target="_blank" rel="noopener">Live ↗</a>` : ''}
+          </div>
+        </div>
+      </article>`
+      )
+      .join('') +
+    `<a class="card card--more" href="https://github.com/vedant21-oss?tab=repositories" target="_blank" rel="noopener">
+        <span class="mono muted">54 public repos</span>
+        <span class="card__title display">More on<br/>GitHub ↗</span>
+     </a>`;
+
+  $('#oss-list').innerHTML = openSource
+    .map(
+      (o) => `
+      <div class="oss__row">
+        <div>
+          <h3 class="oss__org display">${esc(o.org)}</h3>
+          <p class="oss__repo mono">${esc(o.repo)} · since ${esc(o.since)}</p>
+        </div>
+        <div class="oss__right">
+          <div class="oss__count"><b>${o.merged}</b><span class="mono">merged PR${o.merged === 1 ? '' : 's'}</span></div>
+          <ul class="oss__list">${o.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+          <a class="oss__link mono" href="${esc(o.url)}" target="_blank" rel="noopener">See the PRs ↗</a>
+        </div>
+      </div>`
+    )
+    .join('');
+  $('#oss-also').innerHTML = alsoContributed.map((n) => `<span class="chip">${esc(n)}</span>`).join('');
+
+  $('#exp-list').innerHTML = experience
+    .map(
+      (e) => `
+      <div class="exp${e.todo ? ' exp--todo' : ''}">
+        <p class="exp__when mono">${esc(e.when)}</p>
+        <div>
+          <h3 class="exp__title display">${esc(e.title)}</h3>
+          <p class="exp__role mono">${esc(e.role)}</p>
+        </div>
+        <p class="exp__body">${esc(e.body)}</p>
+      </div>`
+    )
+    .join('');
+
+  $('#edu-list').innerHTML = education
+    .map((e) => `<li><span class="mono">${esc(e.when)}</span><b>${esc(e.title)}</b><span>${esc(e.place)}</span></li>`)
+    .join('');
+  $('#awards-list').innerHTML = recognition.awards.map((a) => `<li>${esc(a)}</li>`).join('');
+  $('#certs-list').innerHTML = recognition.certifications.map((c) => `<li>${esc(c)}</li>`).join('');
+  $('#community-list').innerHTML = recognition.communities.map((c) => `<span class="chip">${esc(c)}</span>`).join('');
+
+  $('#process-list').insertAdjacentHTML(
+    'beforeend',
+    process
+      .map(
+        (p, i) => `
+      <div class="step">
+        <div class="step__circle">${pad(i + 1)}</div>
+        <h3 class="step__title display">${esc(p.title)}</h3>
+        <p class="step__body">${esc(p.body)}</p>
+      </div>`
+      )
+      .join('')
+  );
+
+  $('#socials').innerHTML = profile.socials
+    .map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} <span aria-hidden="true">↗</span></a></li>`)
+    .join('');
+
+  $$('[data-email-link]').forEach((a) => (a.href = `mailto:${profile.email}`));
+  $$('[data-email-text]').forEach((a) => (a.textContent = profile.email));
+}
+
+/* ───────────────────────── Helpers ───────────────────────── */
+
+function copyEmail() {
+  const btn = $('[data-copy]');
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      btn.textContent = 'Copied ✓';
+    } catch {
+      btn.textContent = 'Press ⌘C';
+    }
+    btn.classList.add('is-done');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('is-done'); }, 1800);
+  });
+}
+
+/* ───────────────────────── Motion ───────────────────────── */
+
+// Highlight the nav link of the section in view (the shell renders the nav).
+function navActive() {
+  $$('[data-nav]').forEach((link) => {
+    const section = $(`#${link.dataset.nav}`);
+    if (!section) return;
+    // pinned sections are wrapped in a pin-spacer that holds the real scroll length
+    const parent = section.parentElement;
+    ScrollTrigger.create({
+      trigger: parent.classList.contains('pin-spacer') ? parent : section,
+      start: 'top 50%',
+      end: 'bottom 50%',
+      onToggle: (self) => link.classList.toggle('is-active', self.isActive),
+    });
+  });
+}
+
+// The whole project card is clickable; links inside it keep working on their own.
+function cardLinks() {
+  $$('.card[data-href]').forEach((card) =>
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      navigate(card.dataset.href);
+    })
+  );
+}
+
+// Hero photo: 3D tilt with depth, a colour spotlight that wanders (or follows the cursor),
+// and stickers you can drag and throw.
+function heroPhoto() {
+  const fig = $('[data-photo]');
+  const tilt = $('.photo__tilt', fig);
+  const person = $('.photo__person', fig);
+  const words = $('.photo__words', fig);
+  const color = $('.photo__img--color', fig);
+  const fine = matchMedia('(pointer: fine)').matches;
+
+  // spotlight eases toward either the wander path or the cursor
+  const spot = { x: 0.5, y: 0.3, r: 0 };
+  const wander = { x: 0.5, y: 0.3 };
+  const mouse = { x: 0.5, y: 0.3 };
+  let hovering = false;
+  gsap.timeline({ repeat: -1, defaults: { duration: 2.6, ease: 'sine.inOut' } })
+    .to(wander, { x: 0.64, y: 0.22 })
+    .to(wander, { x: 0.38, y: 0.4 })
+    .to(wander, { x: 0.6, y: 0.62 })
+    .to(wander, { x: 0.44, y: 0.26 })
+    .to(wander, { x: 0.5, y: 0.3 });
+  const idleR = fine ? 110 : 120;
+  gsap.to(spot, { r: idleR, duration: 1.4, ease: 'expo.out', delay: 1.8 });
+
+  let visible = true;
+  ScrollTrigger.create({ trigger: '.hero', start: 'top bottom', end: 'bottom top', onToggle: (self) => (visible = self.isActive) });
+  gsap.ticker.add(() => {
+    if (!visible) return;
+    const t = hovering ? mouse : wander;
+    spot.x += (t.x - spot.x) * 0.14;
+    spot.y += (t.y - spot.y) * 0.14;
+    color.style.setProperty('--mx', (spot.x * 100).toFixed(2) + '%');
+    color.style.setProperty('--my', (spot.y * 100).toFixed(2) + '%');
+    color.style.setProperty('--r', spot.r.toFixed(1) + 'px');
+  });
+
+  if (fine) {
+    const rx = gsap.quickTo(tilt, 'rotationX', { duration: 0.8, ease: 'power3' });
+    const ry = gsap.quickTo(tilt, 'rotationY', { duration: 0.8, ease: 'power3' });
+    const px = gsap.quickTo(person, 'x', { duration: 0.8, ease: 'power3' });
+    const py = gsap.quickTo(person, 'y', { duration: 0.8, ease: 'power3' });
+    const wx = gsap.quickTo(words, 'x', { duration: 1, ease: 'power3' });
+
+    fig.addEventListener('pointerenter', () => {
+      hovering = true;
+      gsap.to(spot, { r: 170, duration: 0.8, ease: 'expo.out', overwrite: 'auto' });
+    });
+    fig.addEventListener('pointermove', (e) => {
+      const r = fig.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width;
+      const ny = (e.clientY - r.top) / r.height;
+      mouse.x = nx;
+      mouse.y = ny;
+      ry((nx - 0.5) * 16);
+      rx((0.5 - ny) * 12);
+      px((nx - 0.5) * 22);
+      py((ny - 0.5) * 12);
+      wx((0.5 - nx) * 18);
+    });
+    fig.addEventListener('pointerleave', () => {
+      hovering = false;
+      gsap.to(spot, { r: idleR, duration: 1, ease: 'expo.out', overwrite: 'auto' });
+      rx(0); ry(0); px(0); py(0); wx(0);
+    });
+  }
+
+  // draggable, throwable stickers
+  const stickers = $$('[data-sticker]', fig);
+  let z = 5;
+  Draggable.create(stickers, {
+    type: 'x,y',
+    bounds: '.hero',
+    inertia: true,
+    edgeResistance: 0.75,
+    onPress() {
+      this.target.style.zIndex = ++z;
+      fig.style.zIndex = 5; // thrown stickers should land on top of the hero text
+      gsap.to(this.target, { scale: 1.12, duration: 0.3, ease: 'back.out(3)' });
+    },
+    onRelease() {
+      gsap.to(this.target, { scale: 1, duration: 0.5, ease: 'elastic.out(1, 0.4)' });
+    },
+    onDrag() {
+      gsap.to(this.target, { rotation: gsap.utils.clamp(-25, 25, this.deltaX * 1.5), duration: 0.4, overwrite: 'auto' });
+    },
+    onThrowComplete() {
+      gsap.to(this.target, { rotation: 0, duration: 0.8, ease: 'elastic.out(1, 0.5)' });
+    },
+  });
+}
+
+function heroIntro() {
+  const chars = $$('.hero__name .split').flatMap(splitChars);
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out', duration: 1.3 } });
+  tl.from(chars, { yPercent: 115, stagger: 0.045 }, 0.15)
+    .from('.photo__card', { clipPath: 'inset(100% 0% 0% 0% round 10px)', duration: 1.4, ease: 'expo.inOut' }, 0)
+    .from('.photo__person', { yPercent: 45, opacity: 0, duration: 1.5 }, 0.55)
+    .from('.hero__badge', { scale: 0, rotate: -120, duration: 1.1, ease: 'back.out(1.7)' }, 0.75)
+    .from('.photo__caption', { y: 20, opacity: 0, duration: 0.8 }, 1.1)
+    .from('[data-sticker]', { scale: 0, rotation: -50, stagger: 0.12, duration: 1, ease: 'back.out(2.2)' }, 1.3)
+    .from('.photo__hint', { opacity: 0, duration: 0.8 }, 1.9)
+    .from(['.nav > *', '.hero__meta > *', '.hero__role', '.hero__ctas > *'], { y: 18, opacity: 0, stagger: 0.05, duration: 0.9 }, 0.55);
+
+  // gentle parallax as the hero leaves
+  const st = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
+  gsap.to('.hero__name', { yPercent: -18, ease: 'none', scrollTrigger: st });
+  gsap.to('.hero__photo', { yPercent: 14, ease: 'none', scrollTrigger: st });
+  gsap.to('.photo__person', { yPercent: -7, ease: 'none', scrollTrigger: st });
+  gsap.to('.hero__badge', { rotate: 200, ease: 'none', scrollTrigger: st });
+  return tl;
+}
+
+function statement() {
+  $$('.statement__line').forEach((line) => {
+    gsap.timeline({ scrollTrigger: { trigger: line, start: 'top 85%' } })
+      .from($('.statement__lead', line), { yPercent: 110, duration: 1, ease: 'expo.out' })
+      .from($('.hl', line), { clipPath: 'inset(0% 100% 0% 0%)', duration: 1, ease: 'expo.inOut' }, 0.2);
+  });
+}
+
+function stackRows() {
+  $$('.stack__row').forEach((row) => {
+    ScrollTrigger.create({ trigger: row, start: 'top 58%', end: 'bottom 58%', toggleClass: { targets: row, className: 'is-active' } });
+    gsap.from(row.children, {
+      y: 30, opacity: 0, stagger: 0.08, duration: 0.9, ease: 'expo.out',
+      scrollTrigger: { trigger: row, start: 'top 92%' },
+    });
+  });
+}
+
+function statRows() {
+  gsap.from('.amp', { scale: 0, rotate: -180, duration: 1.2, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.stats', start: 'top 75%' } });
+
+  $$('.stat').forEach((stat) => {
+    const num = $('.stat__num', stat);
+    const target = +num.dataset.value;
+    const counter = { v: 0 };
+    num.textContent = '0';
+    gsap.timeline({ scrollTrigger: { trigger: stat, start: 'top 85%' } })
+      .from($('.stat__label', stat), { x: -30, opacity: 0, duration: 0.8, ease: 'expo.out' })
+      .from($('.stat__box', stat), { xPercent: 120, duration: 1.1, ease: 'expo.out' }, 0)      .from($('.stat__from', stat), { opacity: 0, x: 40, duration: 0.8, ease: 'expo.out' }, 0.2)
+      .to(counter, { v: target, duration: 1.6, ease: 'power3.out', onUpdate: () => (num.textContent = Math.round(counter.v)) }, 0.15);
+  });
+}
+
+function workScroll() {
+  const mm = gsap.matchMedia();
+
+  mm.add('(min-width: 901px)', () => {
+    const track = $('.work__track');
+    const distance = () => track.scrollWidth - document.documentElement.clientWidth;
+
+    const tween = gsap.to(track, {
+      x: () => -distance(),
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.work', start: 'top top', end: () => `+=${distance()}`,
+        pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1,
+      },
+    });
+
+    gsap.to('.work__progress span', {
+      scaleX: 1, ease: 'none',
+      scrollTrigger: { trigger: '.work', start: 'top top', end: () => `+=${distance()}`, scrub: true, invalidateOnRefresh: true },
+    });
+
+    $$('.card', track).forEach((card) => {
+      gsap.from(card, {
+        rotate: 5, yPercent: 12, transformOrigin: 'left bottom', ease: 'none',
+        scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left 105%', end: 'left 55%', scrub: true },
+      });
+      // paper-flick sound as each card slides past the middle
+      ScrollTrigger.create({ trigger: card, containerAnimation: tween, start: 'left 60%', onEnter: () => sfx.card(), onLeaveBack: () => sfx.card() });
+    });
+
+    // tilt cards a touch with scroll velocity
+    const skewTo = gsap.quickTo('.card', 'skewX', { duration: 0.5, ease: 'power3' });
+    ScrollTrigger.create({
+      trigger: '.work', start: 'top top', end: () => `+=${distance()}`,
+      onUpdate: (self) => skewTo(gsap.utils.clamp(-6, 6, self.getVelocity() / -400)),
+      onLeave: () => skewTo(0), onLeaveBack: () => skewTo(0),
+    });
+  });
+
+  mm.add('(max-width: 900px)', () => {
+    $$('.card').forEach((card) => {
+      gsap.from(card, { y: 60, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: card, start: 'top 90%' } });
+      ScrollTrigger.create({ trigger: card, start: 'top 75%', onEnter: () => sfx.card() });
+    });
+  });
+}
+
+function ossRows() {
+  $$('.oss__row, .exp').forEach((row) =>
+    gsap.from(row.children, {
+      y: 40, opacity: 0, stagger: 0.1, duration: 1, ease: 'expo.out',
+      scrollTrigger: { trigger: row, start: 'top 88%' },
+    })
+  );
+}
+
+function processSteps() {
+  const steps = $$('.step');
+  const fill = $('.process__fill');
+  const mm = gsap.matchMedia();
+
+  mm.add('(min-width: 901px)', () => {
+    ScrollTrigger.create({
+      trigger: '.process__steps', start: 'top 75%', end: 'bottom 40%', scrub: true,
+      onUpdate: (self) => {
+        gsap.set(fill, { scaleX: self.progress });
+        steps.forEach((s, i) => s.classList.toggle('is-on', self.progress >= i / (steps.length - 1) - 0.001));
+      },
+    });
+  });
+  mm.add('(max-width: 900px)', () => {
+    steps.forEach((s) => ScrollTrigger.create({ trigger: s, start: 'top 70%', toggleClass: { targets: s, className: 'is-on' } }));
+  });
+
+  gsap.from(steps, { y: 40, opacity: 0, stagger: 0.12, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.process__steps', start: 'top 85%' } });
+}
+
+function contact() {
+  const cta = $('.contact__cta');
+  const chars = splitChars($('.split', cta));
+  gsap.timeline({ scrollTrigger: { trigger: cta, start: 'top 85%' } })
+    .from(chars, { yPercent: 115, stagger: 0.04, duration: 1.1, ease: 'expo.out' })
+    .from('.contact__arrow-wrap', { xPercent: -80, opacity: 0, duration: 1, ease: 'expo.out' }, 0.3);
+  magnetic(cta, 0.12);
+
+  gsap.from('.contact__grid > *', {
+    y: 30, opacity: 0, stagger: 0.1, duration: 1, ease: 'expo.out',
+    scrollTrigger: { trigger: '.contact__grid', start: 'top 90%' },
+  });
+}
+
+/* ───────────────────────── Boot ───────────────────────── */
+
+render();
+copyEmail();
+cardLinks();
+const ready = initShell({ page: 'home' });
+
+if (!reduceMotion) {
+  const intro = heroIntro();
+  heroPhoto();
+  ready.then(() => intro.play());
+  reveals();
+  statement();
+  stackRows();
+  statRows();
+  workScroll();
+  ossRows();
+  processSteps();
+  contact();
+  $$('.hero .pill').forEach((p) => magnetic(p, 0.3));
+} else {
+  // still give the stack rows and process steps their highlight states
+  stackRows();
+  processSteps();
+}
+navActive();
+
+// page-turn swell as each section scrolls in (created last so pinned spacing is measured)
+$$('main section').forEach((section, i) => {
+  if (i === 0) return;
+  ScrollTrigger.create({
+    trigger: section.parentElement.classList.contains('pin-spacer') ? section.parentElement : section,
+    start: 'top 65%',
+    onEnter: () => sfx.section(false),
+    onLeaveBack: () => sfx.section(true),
+  });
+});
+
+// arriving from another page with /#section: jump there once layout is final
+if (location.hash) {
+  addEventListener('load', () => setTimeout(() => scrollToTarget(location.hash, true), 60));
+}

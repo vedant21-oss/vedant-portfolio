@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skills & learning — Vedant Malode</title>
+    <meta name="description" content="What Vedant Malode has learned across frontend, backend, data, AI and systems, and the projects and open-source work that prove it." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='50' fill='%23cb450c'/><text x='50' y='66' font-size='46' text-anchor='middle' font-family='Arial Black' fill='%23111'>V</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      try { if (sessionStorage.getItem('pt')) document.documentElement.classList.add('pt-in'); } catch (e) {}
+    </script>
+  </head>
+  <body class="page-skills">
+    <div class="pt" aria-hidden="true"><span class="pt__logo">VEDANT<sup>®</sup></span></div>
+    <header class="header"></header>
+
+    <main id="top">
+      <section class="log-hero sk-hero">
+        <div class="cs-hero__meta mono">
+          <a href="/#stack" class="cs-back">← Back home</a>
+          <span>Every skill links to proof</span>
+        </div>
+        <h1 class="log-hero__title display">
+          <span class="line-mask"><span class="split">Skills &amp;</span></span>
+          <span class="line-mask sk-hero__indent"><span class="split">learning</span></span>
+        </h1>
+        <div class="log-stats" data-sk-stats></div>
+        <p class="log-hero__copy">
+          What I've picked up so far, and where I actually used it. Click a skill to see what I learned
+          and the projects or merged pull requests behind it.
+        </p>
+      </section>
+
+      <div class="marquee sk-marquee" aria-label="Exploring now">
+        <div class="marquee__row"><div class="marquee__track" data-sk-exploring></div></div>
+      </div>
+
+      <section class="sk">
+        <div class="log__filters" role="toolbar" aria-label="Filter skills by area" data-sk-filters></div>
+        <div class="sk__list" data-sk-list></div>
+      </section>
+
+      <section class="panel panel--cream sk-path">
+        <div class="shead">
+          <h2 class="shead__title display" data-split>Learning path</h2>
+          <p class="mono">From GitHub history</p>
+        </div>
+        <div class="sk-path__line" aria-hidden="true"><span></span></div>
+        <ol class="sk-path__list" data-sk-timeline></ol>
+      </section>
+
+      <section class="contact" data-mini-footer></section>
+    </main>
+
+    <script type="module" src="/src/skills.js"></script>
+  </body>
+</html>
