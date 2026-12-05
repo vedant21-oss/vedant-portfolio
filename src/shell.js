@@ -385,7 +385,8 @@ export function renderMiniFooter(el) {
 export function initShell({ page }) {
   renderHeader(page);
   smoothScroll();
-  cursor();
+  // custom cursor turned off: the site uses the normal system cursor.
+  // To bring the orange dot + "View/Drag" labels back, call cursor() here again.
   links();
   clock();
   soundUI();
