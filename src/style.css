@@ -66,6 +66,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   opacity: 0; display: grid; place-items: center;
 }
 .cursor.is-on { opacity: 1; }
+.cursor.is-on.is-hidden { opacity: 0; }
 .cursor.is-hover { width: 56px; height: 56px; margin: -28px 0 0 -28px; background: var(--light); }
 .cursor.has-label { width: 92px; height: 92px; margin: -46px 0 0 -46px; mix-blend-mode: normal; background: var(--light); }
 .cursor__label { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); opacity: 0; transform: scale(0.6); transition: opacity 0.25s, transform 0.4s var(--ease); }
@@ -953,6 +954,49 @@ section.wr-list { padding-top: 0; }
 .quote__text { font-size: clamp(19px, 1.6vw, 24px); line-height: 1.45; color: var(--light); }
 .quote__by { margin-top: 18px; color: var(--accent); }
 .quote__by a { border-bottom: 1px solid currentColor; }
+
+/* ═════════════ Floating "Download CV" badge ═════════════ */
+.cvb {
+  position: fixed; right: clamp(14px, 2vw, 28px); bottom: clamp(14px, 2vw, 28px); z-index: 55;
+  width: 108px; height: 108px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--ink); border: 1px solid var(--line);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.3s, background 0.3s;
+}
+.cvb:hover, .cvb:focus-visible { border-color: var(--accent); background: #161616; }
+.cvb__ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 14s linear infinite; }
+.cvb:hover .cvb__ring, .cvb:focus-visible .cvb__ring { animation-duration: 3.5s; }
+.cvb__ring text { font-family: var(--mono); font-size: 8.4px; font-weight: 500; letter-spacing: 0.08em; fill: var(--light); }
+.cvb__core {
+  position: relative; width: 50%; height: 50%; border-radius: 50%; overflow: hidden;
+  background: var(--accent); color: var(--ink); display: grid; place-items: center;
+  transition: background 0.4s, scale 0.4s var(--ease);
+}
+.cvb:hover .cvb__core { scale: 1.08; }
+.cvb.is-done .cvb__core { background: var(--cream); }
+.cvb__icon { position: absolute; font-family: var(--sans); font-weight: 600; font-size: 24px; line-height: 1; }
+.cvb:hover .cvb__icon--arrow { animation: cvb-bob 0.9s ease-in-out infinite; }
+.cvb.is-done .cvb__icon--arrow { animation: none; }
+@keyframes cvb-bob { 0%, 100% { translate: 0 -2px; } 50% { translate: 0 4px; } }
+.cvb__tip {
+  position: absolute; right: calc(100% + 12px); top: 50%; translate: 8px -50%; white-space: nowrap;
+  padding: 8px 12px; border-radius: 99px; background: var(--light); color: var(--ink);
+  opacity: 0; pointer-events: none; transition: opacity 0.3s, translate 0.4s var(--ease);
+}
+.cvb:hover .cvb__tip, .cvb:focus-visible .cvb__tip { opacity: 1; translate: 0 -50%; }
+/* the photo viewer and page transitions sit above it */
+.viewer.is-open ~ .cvb { display: none; }
+@media (max-width: 760px) {
+  .cvb { width: 84px; height: 84px; }
+  .cvb__ring text { font-size: 8.8px; }
+  .cvb__icon { font-size: 20px; }
+  .cvb__tip { display: none; }
+}
+@media (pointer: coarse) { .cvb__tip { display: none; } }
+.pill--light { background: var(--light); border-color: var(--light); color: var(--ink); }
+.pill--light:hover { background: var(--accent); border-color: var(--accent); }
+.pill[download]:hover span { display: inline-block; animation: cvb-bob 0.9s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }

@@ -150,6 +150,7 @@ function cursor() {
       c.classList.remove('has-label');
       c.classList.toggle('is-hover', !!e.target.closest('a, button'));
     }
+    c.classList.toggle('is-hidden', !!e.target.closest('.cvb'));
   });
 }
 
@@ -296,6 +297,66 @@ function soundUI() {
   }, { passive: true });
 }
 
+/* ───────────── floating "Download CV" badge (every page) ───────────── */
+
+const CV_URL = '/Vedant-Malode-Resume.pdf';
+
+function cvBadge(ready, page) {
+  const a = document.createElement('a');
+  a.className = 'cvb';
+  a.href = CV_URL;
+  a.setAttribute('download', 'Vedant-Malode-Resume.pdf');
+  a.setAttribute('aria-label', 'Download my CV (PDF)');
+  a.innerHTML = `
+    <svg class="cvb__ring" viewBox="0 0 100 100" aria-hidden="true">
+      <defs><path id="cvb-ring" d="M50,50 m-39,0 a39,39 0 1,1 78,0 a39,39 0 1,1 -78,0" /></defs>
+      <text><textPath href="#cvb-ring" textLength="242">DOWNLOAD CV ✦ RÉSUMÉ PDF ✦ </textPath></text>
+    </svg>
+    <span class="cvb__core" aria-hidden="true">
+      <span class="cvb__icon cvb__icon--arrow">↓</span>
+      <span class="cvb__icon cvb__icon--done">✓</span>
+    </span>
+    <span class="cvb__tip mono" aria-hidden="true">Download CV</span>`;
+  document.body.appendChild(a);
+  if (reduceMotion) return;
+
+  const arrow = $('.cvb__icon--arrow', a);
+  const done = $('.cvb__icon--done', a);
+  gsap.set(a, { scale: 0, rotation: -160 });
+  gsap.set(done, { yPercent: -160 });
+  const show = () => gsap.to(a, { scale: 1, rotation: 0, duration: 1.1, ease: 'back.out(1.6)', overwrite: 'auto' });
+  const hide = () => gsap.to(a, { scale: 0, rotation: -160, duration: 0.5, ease: 'power3.in', overwrite: 'auto' });
+  if (page === 'home') {
+    // the hero has its own Download CV button, so the badge pops in once you scroll past it
+    a.style.pointerEvents = 'none';
+    ready.then(() => ScrollTrigger.create({
+      trigger: '.hero', start: 'bottom 75%',
+      onEnter: () => { a.style.pointerEvents = ''; show(); },
+      onLeaveBack: () => { a.style.pointerEvents = 'none'; hide(); },
+    }));
+  } else {
+    ready.then(() => gsap.delayedCall(0.9, show));
+  }
+  magnetic(a, 0.3);
+
+  // click: arrow drops out, a tick drops in, then it resets
+  let busy = false;
+  a.addEventListener('click', () => {
+    if (busy) return;
+    busy = true;
+    a.classList.add('is-done');
+    gsap.timeline({ onComplete: () => { busy = false; } })
+      .to(arrow, { yPercent: 160, duration: 0.35, ease: 'power2.in' })
+      .to(done, { yPercent: 0, duration: 0.5, ease: 'back.out(2)' })
+      .to(a, { scale: 1.12, duration: 0.18, yoyo: true, repeat: 1, ease: 'power2.out' }, '<')
+      .to({}, { duration: 1.6 })
+      .add(() => a.classList.remove('is-done'))
+      .to(done, { yPercent: 160, duration: 0.3, ease: 'power2.in' })
+      .set(done, { yPercent: -160 })
+      .fromTo(arrow, { yPercent: -160 }, { yPercent: 0, duration: 0.45, ease: 'back.out(2)' });
+  });
+}
+
 /* ───────────── mini footer for inner pages ───────────── */
 
 export function renderMiniFooter(el) {
@@ -329,6 +390,7 @@ export function initShell({ page }) {
   clock();
   soundUI();
   const ready = intro();
+  cvBadge(ready, page);
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
   addEventListener('load', () => ScrollTrigger.refresh());
   return ready;
