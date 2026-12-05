@@ -6,7 +6,7 @@ import {
 } from './shell.js';
 import {
   profile, stack, stats, projects, openSource, alsoContributed, experience, process,
-  education, recognition,
+  education, recognition, gh, testimonials,
 } from './data.js';
 
 gsap.registerPlugin(Draggable, InertiaPlugin);
@@ -17,6 +17,17 @@ function render() {
   $('[data-status]').textContent = profile.status;
   $('[data-intro]').textContent = profile.intro;
   $('[data-project-count]').textContent = pad(projects.length);
+  $$('[data-gh-merged]').forEach((el) => (el.textContent = gh.merged));
+  if (testimonials.length) {
+    $('#testimonials').hidden = false;
+    $('#quote-list').innerHTML = testimonials
+      .map((t) => `
+        <figure class="quote" data-reveal>
+          <blockquote class="quote__text">“${esc(t.quote)}”</blockquote>
+          <figcaption class="quote__by mono">${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.name)}</a>` : esc(t.name)} · ${esc(t.role)}</figcaption>
+        </figure>`)
+      .join('');
+  }
   $('[data-year]').textContent = new Date().getFullYear();
 
   $('#stack-list').innerHTML = stack
@@ -48,15 +59,15 @@ function render() {
     projects
       .map(
         (p, i) => `
-      <article class="card card--${p.color}" data-href="/project/?p=${p.slug}" data-cursor="View">
+      <article class="card card--${p.color}" data-href="/work/${p.slug}/" data-cursor="View">
         <div class="card__meta mono"><span>${pad(i + 1)} — ${esc(p.year)}</span><span>${esc(p.tag)}</span></div>
         <div class="card__media"><img src="${esc(p.image)}" alt="Screenshot of ${esc(p.title)}" loading="lazy" width="1440" height="900" /></div>
-        <h3 class="card__title"><a href="/project/?p=${p.slug}">${esc(p.title)}</a></h3>
+        <h3 class="card__title"><a href="/work/${p.slug}/">${esc(p.title)}</a></h3>
         <p class="card__desc">${esc(p.desc)}</p>
         <div class="card__foot">
           <div class="card__tags mono">${p.stack.slice(0, 4).map((t) => `<span>${esc(t)}</span>`).join('')}</div>
           <div class="card__links mono">
-            <a href="/project/?p=${p.slug}">Case study →</a>
+            <a href="/work/${p.slug}/">Case study →</a>
             ${p.live ? `<a href="${esc(p.live)}" target="_blank" rel="noopener">Live ↗</a>` : ''}
           </div>
         </div>
@@ -541,47 +552,87 @@ function contact() {
   });
 }
 
+// Contact form: validates, then opens the visitor's email app with everything filled in.
+function contactForm() {
+  const form = $('[data-contact-form]');
+  const note = $('[data-form-note]', form);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get('name') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const message = String(data.get('message') || '').trim();
+    const checks = [['name', name.length > 1], ['email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)], ['message', message.length > 5]];
+    checks.forEach(([field, ok]) => form.elements[field].closest('.cform__field').classList.toggle('is-invalid', !ok));
+    const bad = checks.find(([, ok]) => !ok);
+    if (bad) {
+      note.textContent = bad[0] === 'email' ? 'That email looks off. Mind checking it?' : `Please add your ${bad[0]}.`;
+      note.classList.add('is-error');
+      form.elements[bad[0]].focus();
+      return;
+    }
+    note.classList.remove('is-error');
+    const subject = `${data.get('topic')}: message from ${name}`;
+    const body = `${message}\n\n— ${name}\n${email}`;
+    location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    note.textContent = 'Opening your email app… if nothing happens, copy the address above.';
+  });
+}
+
 /* ───────────────────────── Boot ───────────────────────── */
 
 render();
 copyEmail();
+contactForm();
 cardLinks();
 photoViewer();
 const ready = initShell({ page: 'home' });
+
+// The hero animates right away. Everything below the fold is wired up once the
+// browser is idle, which keeps the first load fast on slower phones.
+const whenIdle = (fn) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 1200 }) : setTimeout(fn, 250));
 
 if (!reduceMotion) {
   const intro = heroIntro();
   heroPhoto();
   ready.then(() => intro.play());
-  reveals();
-  statement();
-  stackRows();
-  statRows();
-  workScroll();
-  ossRows();
-  recognitionMotion();
-  processSteps();
-  contact();
   $$('.hero .pill').forEach((p) => magnetic(p, 0.3));
-} else {
-  // still give the stack rows and process steps their highlight states
-  stackRows();
-  processSteps();
 }
-navActive();
 
-// page-turn swell as each section scrolls in (created last so pinned spacing is measured)
-$$('main section').forEach((section, i) => {
-  if (i === 0) return;
-  ScrollTrigger.create({
-    trigger: section.parentElement.classList.contains('pin-spacer') ? section.parentElement : section,
-    start: 'top 65%',
-    onEnter: () => sfx.section(false),
-    onLeaveBack: () => sfx.section(true),
+whenIdle(() => {
+  if (!reduceMotion) {
+    reveals();
+    statement();
+    stackRows();
+    statRows();
+    workScroll();
+    ossRows();
+    recognitionMotion();
+    processSteps();
+    contact();
+  } else {
+    // still give the stack rows and process steps their highlight states
+    stackRows();
+    processSteps();
+  }
+  navActive();
+
+  // page-turn swell as each section scrolls in (created last so pinned spacing is measured)
+  $$('main section').forEach((section, i) => {
+    if (i === 0) return;
+    ScrollTrigger.create({
+      trigger: section.parentElement.classList.contains('pin-spacer') ? section.parentElement : section,
+      start: 'top 65%',
+      onEnter: () => sfx.section(false),
+      onLeaveBack: () => sfx.section(true),
+    });
   });
-});
+  ScrollTrigger.refresh();
 
-// arriving from another page with /#section: jump there once layout is final
-if (location.hash) {
-  addEventListener('load', () => setTimeout(() => scrollToTarget(location.hash, true), 60));
-}
+  // arriving from another page with /#section: jump there once layout is final
+  if (location.hash) {
+    const go = () => setTimeout(() => scrollToTarget(location.hash, true), 60);
+    if (document.readyState === 'complete') go();
+    else addEventListener('load', go);
+  }
+});

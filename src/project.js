@@ -1,11 +1,13 @@
-// Case-study page: /project/?p=<slug>, content from data.js
+// Case-study page: /work/<slug>/ (old /project/?p=<slug> still works), content from data.js
 import {
   initShell, gsap, ScrollTrigger, $, $$, esc, pad, reduceMotion, finePointer,
   splitChars, magnetic, reveals, renderMiniFooter,
 } from './shell.js';
 import { projects } from './data.js';
 
-const slug = new URLSearchParams(location.search).get('p');
+// /work/<slug>/ (clean URL) or the old /project/?p=<slug>
+const slug = location.pathname.match(/\/work\/([\w-]+)/)?.[1] || new URLSearchParams(location.search).get('p');
+if (location.pathname.startsWith('/project') && slug) history.replaceState(null, '', `/work/${slug}/`);
 const index = Math.max(0, projects.findIndex((p) => p.slug === slug));
 const p = projects[index];
 const next = projects[(index + 1) % projects.length];
@@ -59,7 +61,7 @@ $('[data-cs-built]').innerHTML = p.built
 $('[data-cs-stack]').innerHTML = p.stack.map((t) => `<span class="chip">${esc(t)}</span>`).join('');
 
 const nextLink = $('[data-cs-next]');
-nextLink.href = `/project/?p=${next.slug}`;
+nextLink.href = `/work/${next.slug}/`;
 $('[data-cs-next-title]').textContent = next.title;
 $('[data-cs-next-img]').src = next.image;
 
@@ -97,7 +99,7 @@ if (!reduceMotion) {
   });
 
   // problem text lights up word by word as it scrolls through the viewport
-  gsap.fromTo('.cs-problem__text .w', { opacity: 0.14 }, {
+  gsap.fromTo('.cs-problem__text .w', { opacity: 0.45 }, {
     opacity: 1, stagger: 0.1, ease: 'none',
     scrollTrigger: { trigger: '.cs-problem__text', start: 'top 80%', end: 'bottom 45%', scrub: true },
   });

@@ -4,6 +4,22 @@
 //  Experience, education and recognition come from LinkedIn (Dec 2026).
 // ─────────────────────────────────────────────────────────────
 
+// Live GitHub numbers, refreshed on every build by scripts/fetch-github.mjs.
+import github from '../public/data/github.json' with { type: 'json' };
+const OTEL = 'open-telemetry/opentelemetry-go-compile-instrumentation';
+const prsIn = (repo, fallback) => github.byRepo?.[repo] ?? fallback;
+export const gh = {
+  merged: github.merged ?? 52,
+  otel: prsIn(OTEL, 34),
+  sugar: prsIn('sugarlabs/musicblocks', 11),
+  kitops: prsIn('kitops-ml/kitops', 3),
+  skbase: prsIn('sktime/skbase', 1),
+  repos: github.repos ?? 19,
+  contributions: github.contributions ?? 398,
+  updated: github.updated,
+};
+gh.otherPython = prsIn('sktime/skbase', 1) + prsIn('im-anishraj/arnio', 1) + prsIn('Niketkumardheeryan/ML-CaPsule', 1);
+
 export const profile = {
   first: 'VEDANT',
   last: 'MALODE',
@@ -63,15 +79,15 @@ export const stack = [
 
 // Numbers from GitHub (gh api) on 2026-12-04
 export const stats = [
-  { label: 'Merged pull requests to open source', value: 52 },
-  { label: 'Merged into OpenTelemetry Go', value: 34 },
-  { label: 'Upstream repositories contributed to', value: 19 },
-  { label: 'GitHub contributions this year', value: 398 },
+  { label: 'Merged pull requests to open source', value: gh.merged },
+  { label: 'Merged into OpenTelemetry Go', value: gh.otel },
+  { label: 'Upstream repositories contributed to', value: gh.repos },
+  { label: 'GitHub contributions this year', value: gh.contributions },
   { label: 'Projects shipped and live', value: 6 },
 ];
 
 // color: orange | cream | pink | ink
-// Each project also gets its own case-study page at /project/?p=<slug>
+// Each project also gets its own case-study page at /work/<slug>/
 export const projects = [
   {
     slug: 'techify',
@@ -203,7 +219,7 @@ export const openSource = [
     org: 'OpenTelemetry',
     repo: 'opentelemetry-go-compile-instrumentation',
     url: prs('open-telemetry/opentelemetry-go-compile-instrumentation'),
-    merged: 34,
+    merged: gh.otel,
     since: 'Aug 2026',
     highlights: [
       'Added compile-time instrumentation for gofiber/fiber v2',
@@ -216,7 +232,7 @@ export const openSource = [
     org: 'Sugar Labs',
     repo: 'musicblocks',
     url: prs('sugarlabs/musicblocks'),
-    merged: 11,
+    merged: gh.sugar,
     since: 'Oct 2026',
     highlights: [
       'Made “Save as WAV” actually write a WAV file',
@@ -228,7 +244,7 @@ export const openSource = [
     org: 'KitOps · CNCF',
     repo: 'kitops',
     url: prs('kitops-ml/kitops'),
-    merged: 3,
+    merged: gh.kitops,
     since: 'Nov 2026',
     highlights: [
       'Stopped cache cleanup from deleting entries other commands still use',
@@ -239,7 +255,7 @@ export const openSource = [
     org: 'sktime',
     repo: 'skbase',
     url: prs('sktime/skbase'),
-    merged: 1,
+    merged: gh.skbase,
     since: 'Apr 2026',
     highlights: ['Fixed mixin flags being dropped under multiple inheritance'],
   },
@@ -255,7 +271,7 @@ export const experience = [
     when: 'Sep 2026 — Now',
     title: 'OpenTelemetry',
     role: "LFX '26 Mentee · The Linux Foundation",
-    body: 'Selected for LFX Mentorship to work on OpenTelemetry Go compile-time instrumentation: writing and reviewing code with maintainers worldwide. 34 merged PRs so far, including a new gofiber integration, GenAI semantic-convention work and ADRs.',
+    body: `Selected for LFX Mentorship to work on OpenTelemetry Go compile-time instrumentation: writing and reviewing code with maintainers worldwide. ${gh.otel} merged PRs so far, including a new gofiber integration, GenAI semantic-convention work and ADRs.`,
   },
   {
     when: 'Oct 2026 — Now',
@@ -273,7 +289,7 @@ export const experience = [
     when: 'Oct 2026 — Now',
     title: 'Sugar Labs',
     role: 'Open-source contributor',
-    body: '11 merged PRs to Music Blocks covering audio export, error handling and internationalization.',
+    body: `${gh.sugar} merged PRs to Music Blocks covering audio export, error handling and internationalization.`,
   },
   {
     when: '2026',
@@ -431,7 +447,7 @@ export const skills = [
       'Budget-constrained optimisation and weighted risk scoring for TrafficGuard.',
     ],
     usedIn: ['creatorai', 'trafficguard'],
-    oss: [{ label: 'sktime · arnio · ML-CaPsule', count: 3, org: 'Other' }],
+    oss: [{ label: 'sktime · arnio · ML-CaPsule', count: gh.otherPython, org: 'Other' }],
   },
   {
     id: 'realtime', name: 'Real-time systems', group: 'Backend',
@@ -498,8 +514,8 @@ export const skills = [
     ],
     usedIn: [],
     oss: [
-      { label: 'OpenTelemetry Go', count: 34, org: 'OpenTelemetry' },
-      { label: 'KitOps (CNCF)', count: 3, org: 'KitOps' },
+      { label: 'OpenTelemetry Go', count: gh.otel, org: 'OpenTelemetry' },
+      { label: 'KitOps (CNCF)', count: gh.kitops, org: 'KitOps' },
     ],
   },
   {
@@ -510,7 +526,7 @@ export const skills = [
       'Adding instrumentation for a new framework (gofiber/fiber v2).',
     ],
     usedIn: [],
-    oss: [{ label: 'OpenTelemetry Go', count: 34, org: 'OpenTelemetry' }],
+    oss: [{ label: 'OpenTelemetry Go', count: gh.otel, org: 'OpenTelemetry' }],
   },
   {
     id: 'docker', name: 'Docker & deployment', group: 'Systems',
@@ -541,8 +557,8 @@ export const skills = [
     ],
     usedIn: [],
     oss: [
-      { label: 'All merged PRs', count: 52, org: 'All' },
-      { label: 'Sugar Labs Music Blocks', count: 11, org: 'Sugar Labs' },
+      { label: 'All merged PRs', count: gh.merged, org: 'All' },
+      { label: 'Sugar Labs Music Blocks', count: gh.sugar, org: 'Sugar Labs' },
     ],
   },
 ];
@@ -564,3 +580,8 @@ export const timeline = [
 
 // Shown as a marquee on the skills page. Edit freely: these come from repos I've recently forked.
 export const exploring = ['Kubernetes internals', 'CNCF tooling', 'Distributed tracing', 'Chaos engineering', 'Platform engineering', 'Rust'];
+
+// Testimonials: the section stays hidden until this list has entries.
+// Only add real quotes you have permission to use, e.g. from a mentor or maintainer:
+// { quote: '...', name: 'Full Name', role: 'Maintainer, OpenTelemetry Go', url: 'https://github.com/...' },
+export const testimonials = [];

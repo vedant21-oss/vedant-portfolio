@@ -10,6 +10,11 @@ import 'lenis/dist/lenis.css';
 import './style.css';
 import { profile, ticker } from './data.js';
 import { sfx, initSound, setSound, isSoundOn, onSoundChange } from './sound.js';
+import { inject as vercelAnalytics } from '@vercel/analytics';
+
+// Privacy-friendly page views (no cookies). Turn it on in Vercel: Project → Analytics → Enable.
+// Only runs on the deployed site, not on localhost.
+if (!['localhost', '127.0.0.1'].includes(location.hostname)) vercelAnalytics();
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -25,7 +30,6 @@ export const getLenis = () => lenis;
 
 const NAV = [
   { label: 'About', hash: 'about' },
-  { label: 'Stack', hash: 'stack' },
   { label: 'Work', hash: 'work' },
   { label: 'Open source', hash: 'oss' },
   { label: 'Experience', hash: 'experience' },
@@ -35,8 +39,8 @@ const NAV = [
 
 export function splitChars(el) {
   const text = el.textContent;
-  el.setAttribute('aria-label', text);
-  el.innerHTML = [...text]
+  // screen readers read the hidden copy; the animated letters are aria-hidden
+  el.innerHTML = `<span class="visually-hidden">${esc(text)}</span>` + [...text]
     .map((ch) => `<span class="char" aria-hidden="true">${ch === ' ' ? '&nbsp;' : esc(ch)}</span>`)
     .join('');
   return $$('.char', el);
@@ -61,7 +65,6 @@ export function reveals(root = document) {
     const text = title.textContent;
     title.innerHTML = `<span class="line-mask"><span class="split">${esc(text)}</span></span>`;
     const chars = splitChars($('.split', title));
-    title.setAttribute('aria-label', text);
     gsap.from(chars, { yPercent: 115, stagger: 0.025, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: title, start: 'top 88%' } });
   });
   $$('[data-reveal]', root).forEach((el) =>
@@ -84,6 +87,7 @@ function renderHeader(page) {
         ${NAV.map((n) => `<a href="${prefix}#${n.hash}" data-nav="${n.hash}" data-scramble>${n.label}</a>`).join('')}
         <a href="/skills/" data-scramble class="${page === 'skills' ? 'is-active' : ''}">Skills</a>
         <a href="/oss/" data-scramble class="${page === 'oss' ? 'is-active' : ''}">PR log</a>
+        <a href="/writing/" data-scramble class="${page === 'writing' ? 'is-active' : ''}">Writing</a>
       </nav>
       <div class="nav__right">
         <button class="sound" type="button" data-sound aria-pressed="false" aria-label="Toggle sound effects">

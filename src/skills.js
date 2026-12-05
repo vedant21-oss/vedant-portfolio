@@ -54,7 +54,7 @@ $('[data-sk-list]').innerHTML = skills.map((s, i) => `
           <div class="skill__proofs">
             ${s.usedIn.map((slug) => {
               const p = bySlug[slug];
-              return `<a class="proof" href="/project/?p=${slug}">
+              return `<a class="proof" href="/work/${slug}/">
                 <span class="proof__img"><img src="${esc(p.image)}" alt="" loading="lazy" width="1440" height="900" /></span>
                 <span class="proof__text"><b>${esc(p.title)}</b><span class="mono">${esc(p.tag)} · case study →</span></span>
               </a>`;
@@ -80,6 +80,7 @@ $('[data-sk-timeline]').innerHTML = timeline.map((t, i) => `
   </li>`).join('');
 
 renderMiniFooter($('[data-mini-footer]'));
+document.body.classList.add('is-rendered');
 
 /* ───────────── accordion ───────────── */
 

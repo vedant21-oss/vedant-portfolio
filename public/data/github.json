@@ -1,0 +1,15 @@
+{
+  "updated": "2026-12-05",
+  "merged": 54,
+  "byRepo": {
+    "sugarlabs/musicblocks": 13,
+    "kitops-ml/kitops": 3,
+    "open-telemetry/opentelemetry-go-compile-instrumentation": 34,
+    "nirupam-art/stans-school": 1,
+    "Niketkumardheeryan/ML-CaPsule": 1,
+    "im-anishraj/arnio": 1,
+    "sktime/skbase": 1
+  },
+  "repos": 19,
+  "contributions": 405
+}

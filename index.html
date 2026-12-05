@@ -4,18 +4,73 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Vedant Malode — AI & Full-Stack Developer</title>
-    <meta name="description" content="Vedant Sachin Malode, an AI and full-stack developer in Pune. Projects, open-source work with OpenTelemetry, KitOps and Sugar Labs, and how to get in touch." />
+    <meta name="description" content="LFX '26 Mentee at OpenTelemetry, founder of Techify, and a CS undergrad at NIAT. Projects, 50+ merged open-source PRs, skills and case studies." />
+    <link rel="canonical" href="%SITE_URL%/" />
+    <meta name="theme-color" content="#111111" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vedant Malode" />
     <meta property="og:title" content="Vedant Malode — AI & Full-Stack Developer" />
-    <meta property="og:image" content="/me.png" />
+    <meta property="og:description" content="LFX '26 Mentee at OpenTelemetry, founder of Techify, and a CS undergrad at NIAT. Projects, 50+ merged open-source PRs, skills and case studies." />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:image" content="%SITE_URL%/og/home.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="%SITE_URL%/og/home.png" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='50' fill='%23cb450c'/><text x='50' y='66' font-size='46' text-anchor='middle' font-family='Arial Black' fill='%23111'>V</text></svg>" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/manrope-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
     <script>
       // decide before first paint: cover with the transition panel, or show the preloader once per visit
       try { var d = document.documentElement, ss = sessionStorage;
         if (ss.getItem('pt')) d.classList.add('pt-in'); else if (!ss.getItem('seen')) d.classList.add('pl');
       } catch (e) {}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Vedant Sachin Malode",
+  "alternateName": "Vedant Malode",
+  "url": "%SITE_URL%/",
+  "image": "%SITE_URL%/me.png",
+  "jobTitle": "AI & Full-Stack Developer",
+  "description": "LFX '26 Mentee at OpenTelemetry, founder of Techify, CS undergrad at NIAT.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Pune",
+    "addressRegion": "Maharashtra",
+    "addressCountry": "IN"
+  },
+  "alumniOf": [
+    {
+      "@type": "CollegeOrUniversity",
+      "name": "NxtWave Institute of Advanced Technologies (NIAT)"
+    }
+  ],
+  "memberOf": [
+    {
+      "@type": "Organization",
+      "name": "OpenTelemetry (LFX Mentorship 2026)"
+    }
+  ],
+  "knowsAbout": [
+    "TypeScript",
+    "React",
+    "Next.js",
+    "Go",
+    "Python",
+    "FastAPI",
+    "PostgreSQL",
+    "OpenTelemetry",
+    "LLM applications"
+  ],
+  "sameAs": [
+    "https://github.com/vedant21-oss",
+    "https://www.linkedin.com/in/vedant-malode-791a59352/",
+    "https://x.com/vedant_malode"
+  ]
+}
     </script>
   </head>
   <body>
@@ -53,18 +108,18 @@
               <span class="photo__corner mono" aria-hidden="true">VSM — 001</span>
             </div>
             <div class="photo__person">
-              <img class="photo__img photo__img--mono" src="/me-cutout.webp" alt="Portrait of Vedant Malode" width="1200" height="1648" fetchpriority="high" />
-              <img class="photo__img photo__img--color" src="/me-cutout.webp" alt="" aria-hidden="true" width="1200" height="1648" />
+              <img class="photo__img photo__img--mono" src="/me-cutout.webp" srcset="/me-cutout-640.webp 640w, /me-cutout.webp 1200w" sizes="(max-width: 760px) 64vw, 27vw" alt="Portrait of Vedant Malode" width="1200" height="1648" fetchpriority="high" />
+              <img class="photo__img photo__img--color" src="/me-cutout.webp" srcset="/me-cutout-640.webp 640w, /me-cutout.webp 1200w" sizes="(max-width: 760px) 64vw, 27vw" alt="" aria-hidden="true" width="1200" height="1648" />
             </div>
             <figcaption class="photo__caption mono"><span class="dot"></span><span data-status></span></figcaption>
           </div>
-          <span class="sticker sticker--a mono" data-sticker data-cursor="Drag">52 merged PRs ✦</span>
+          <span class="sticker sticker--a mono" data-sticker data-cursor="Drag"><span data-gh-merged>52</span> merged PRs ✦</span>
           <span class="sticker sticker--b mono" data-sticker data-cursor="Drag">Pune · IN</span>
           <span class="sticker sticker--c" data-sticker data-cursor="Drag" aria-hidden="true">&lt;/&gt;</span>
           <span class="photo__hint mono" aria-hidden="true">↖ drag the stickers</span>
         </figure>
 
-        <h1 class="hero__name" aria-label="Vedant Malode">
+        <h1 class="hero__name">
           <span class="line"><span class="split">VEDANT</span></span>
           <span class="line line--indent"><span class="split">MALODE</span></span>
           <span class="hero__badge" aria-hidden="true">
@@ -80,6 +135,7 @@
           <p class="hero__role" data-intro></p>
           <div class="hero__ctas">
             <a class="pill pill--accent" href="#contact">Discuss a project <span aria-hidden="true">→</span></a>
+            <a class="pill" href="/Vedant-Malode-Resume.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
             <a class="pill" href="https://github.com/vedant21-oss" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -143,7 +199,7 @@
           <div class="chips chips--start" id="oss-also"></div>
         </div>
         <a class="oss__all" href="/oss/" data-reveal>
-          <span class="display">See all 52 merged PRs</span><span class="oss__all-arrow" aria-hidden="true">→</span>
+          <span class="display">See all <span data-gh-merged>52</span> merged PRs</span><span class="oss__all-arrow" aria-hidden="true">→</span>
         </a>
       </section>
 
@@ -193,6 +249,15 @@
         </div>
       </section>
 
+      <!-- TESTIMONIALS (renders only when src/data.js has some) -->
+      <section class="quotes" id="testimonials" hidden>
+        <div class="shead">
+          <h2 class="shead__title display">Kind words</h2>
+          <p class="mono">From people I've worked with</p>
+        </div>
+        <div class="quotes__list" id="quote-list"></div>
+      </section>
+
       <!-- CONTACT -->
       <section class="contact" id="contact">
         <p class="label mono">(09) — Got an idea, a role or a bug?</p>
@@ -205,6 +270,26 @@
           <div class="marquee__row marquee__row--rev"><div class="marquee__track">Internships — Open source — Full stack — AI — Internships — Open source — Full stack — AI —&nbsp;</div></div>
         </div>
 
+        <form class="cform" data-contact-form novalidate>
+          <p class="mono muted cform__label">Send a message</p>
+          <fieldset class="cform__topics">
+            <legend class="visually-hidden">What's it about?</legend>
+            <label><input type="radio" name="topic" value="Internship / role" checked /><span>Internship or role</span></label>
+            <label><input type="radio" name="topic" value="Project" /><span>A project</span></label>
+            <label><input type="radio" name="topic" value="Open source" /><span>Open source</span></label>
+            <label><input type="radio" name="topic" value="Hello" /><span>Just saying hi</span></label>
+          </fieldset>
+          <div class="cform__row">
+            <label class="cform__field"><span class="mono">Your name</span><input name="name" autocomplete="name" required /></label>
+            <label class="cform__field"><span class="mono">Your email</span><input name="email" type="email" autocomplete="email" required /></label>
+          </div>
+          <label class="cform__field"><span class="mono">Message</span><textarea name="message" rows="4" required></textarea></label>
+          <div class="cform__foot">
+            <button class="pill pill--accent" type="submit">Send message <span aria-hidden="true">→</span></button>
+            <span class="mono muted cform__note" data-form-note role="status">Opens your email app with everything filled in.</span>
+          </div>
+        </form>
+
         <div class="contact__grid">
           <div>
             <p class="mono muted">Email</p>
@@ -216,6 +301,10 @@
           <div>
             <p class="mono muted">Elsewhere</p>
             <ul class="contact__socials" id="socials"></ul>
+          </div>
+          <div>
+            <p class="mono muted">Résumé</p>
+            <a class="contact__cv" href="/Vedant-Malode-Resume.pdf" download>Download CV (PDF) <span aria-hidden="true">↓</span></a>
           </div>
           <div>
             <p class="mono muted">Based in</p>
