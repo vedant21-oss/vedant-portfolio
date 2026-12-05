@@ -1,0 +1,29 @@
+# Rebuilds the site on Vercel once a day so the PR log and GitHub numbers stay fresh.
+# The build itself fetches the data (scripts/fetch-github.mjs); nothing is committed,
+# so no bot ever shows up in this repo's history or contributors.
+#
+# Setup (once): Vercel → Project → Settings → Git → Deploy Hooks → create one for "main",
+# then add its URL as a repo secret named VERCEL_DEPLOY_HOOK.
+name: Daily refresh
+
+on:
+  schedule:
+    - cron: '30 2 * * *' # 08:00 IST
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel deploy hook
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "VERCEL_DEPLOY_HOOK secret is not set yet; skipping."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK" > /dev/null
+          echo "Rebuild requested."
