@@ -2,7 +2,7 @@ import { Draggable } from 'gsap/Draggable';
 import { InertiaPlugin } from 'gsap/InertiaPlugin';
 import {
   initShell, gsap, ScrollTrigger, sfx, $, $$, esc, pad, reduceMotion,
-  splitChars, magnetic, reveals, navigate, scrollToTarget,
+  splitChars, magnetic, reveals, navigate, scrollToTarget, getLenis,
 } from './shell.js';
 import {
   profile, stack, stats, projects, openSource, alsoContributed, experience, process,
@@ -120,7 +120,10 @@ function render() {
           <b>${esc(a.title)}</b>
           <span class="mono">${esc([a.issuer, a.date].filter(Boolean).join(' · '))}</span>
           ${a.body ? `<span class="award__body">${esc(a.body)}</span>` : ''}
-          ${a.photos?.length ? `<span class="award__photos">${a.photos.map((src) => `<img src="${esc(src)}" alt="${esc(a.title)}" loading="lazy" />`).join('')}</span>` : ''}
+          ${a.photos?.length ? `<span class="award__photos">${a.photos.map((ph, j) => `
+            <button type="button" class="award__photo" data-award="${i}" data-photo="${j}" data-cursor="View" aria-label="Open photo: ${esc(ph.alt)}">
+              <img src="${esc(ph.src)}" alt="${esc(ph.alt)}" loading="lazy" />
+            </button>`).join('')}</span>` : ''}
         </span>
         <span class="award__star" aria-hidden="true">✦</span>
       </li>`)
@@ -403,6 +406,70 @@ function workScroll() {
   });
 }
 
+// Full-screen viewer for award photos: arrows/keys to move, Esc or backdrop to close.
+function photoViewer() {
+  const box = document.createElement('div');
+  box.className = 'viewer';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', 'Award photo');
+  box.innerHTML = `
+    <button type="button" class="viewer__close mono" aria-label="Close">Close ✕</button>
+    <button type="button" class="viewer__nav viewer__nav--prev" aria-label="Previous photo">←</button>
+    <figure class="viewer__fig"><img class="viewer__img" alt="" /><figcaption class="viewer__cap mono"></figcaption></figure>
+    <button type="button" class="viewer__nav viewer__nav--next" aria-label="Next photo">→</button>`;
+  document.body.appendChild(box);
+  const img = $('.viewer__img', box);
+  const cap = $('.viewer__cap', box);
+  let list = [];
+  let idx = 0;
+  let title = '';
+  let opener = null;
+
+  const show = (n, dir = 0) => {
+    idx = (n + list.length) % list.length;
+    img.src = list[idx].src;
+    img.alt = list[idx].alt;
+    cap.textContent = `${title} · ${idx + 1} / ${list.length}`;
+    if (!reduceMotion && dir) gsap.fromTo(img, { x: dir * 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: 'expo.out' });
+    $$('.viewer__nav', box).forEach((b) => (b.hidden = list.length < 2));
+  };
+  const open = (awardIdx, photoIdx, from) => {
+    const a = recognition.awards[awardIdx];
+    list = a.photos;
+    title = a.title;
+    opener = from;
+    show(photoIdx);
+    box.classList.add('is-open');
+    getLenis()?.stop();
+    if (!reduceMotion) {
+      gsap.fromTo(box, { opacity: 0 }, { opacity: 1, duration: 0.35 });
+      gsap.fromTo('.viewer__fig', { scale: 0.85, y: 30 }, { scale: 1, y: 0, duration: 0.7, ease: 'expo.out' });
+    }
+    $('.viewer__close', box).focus();
+  };
+  const close = () => {
+    if (!box.classList.contains('is-open')) return;
+    const done = () => { box.classList.remove('is-open'); getLenis()?.start(); opener?.focus(); };
+    if (reduceMotion) done();
+    else gsap.to(box, { opacity: 0, duration: 0.25, onComplete: done });
+  };
+
+  $$('.award__photo').forEach((btn) =>
+    btn.addEventListener('click', () => open(+btn.dataset.award, +btn.dataset.photo, btn))
+  );
+  $('.viewer__close', box).addEventListener('click', close);
+  $('.viewer__nav--prev', box).addEventListener('click', () => show(idx - 1, -1));
+  $('.viewer__nav--next', box).addEventListener('click', () => show(idx + 1, 1));
+  box.addEventListener('click', (e) => { if (e.target === box) close(); });
+  addEventListener('keydown', (e) => {
+    if (!box.classList.contains('is-open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowRight' && list.length > 1) show(idx + 1, 1);
+    if (e.key === 'ArrowLeft' && list.length > 1) show(idx - 1, -1);
+  });
+}
+
 function recognitionMotion() {
   // education cards rise in with a slight tilt that settles
   gsap.from('.edu-card', {
@@ -479,6 +546,7 @@ function contact() {
 render();
 copyEmail();
 cardLinks();
+photoViewer();
 const ready = initShell({ page: 'home' });
 
 if (!reduceMotion) {

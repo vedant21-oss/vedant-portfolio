@@ -321,11 +321,17 @@ export const recognition = {
       title: 'Direct ticket to the GRIT 2026–27 finale',
       issuer: 'NIAT', date: 'Nov 2026',
       body: 'Recognized by NIAT for my open-source contributions with a direct ticket to the GRIT finale, skipping every qualifying round.',
+      photos: [
+        { src: '/awards/grit-1.webp', alt: 'Vedant holding the GRIT 2026–27 Direct Ticket to Finale board' },
+        { src: '/awards/grit-2.webp', alt: 'Receiving the GRIT direct ticket' },
+        { src: '/awards/grit-3.webp', alt: 'Celebrating the GRIT direct ticket with confetti' },
+      ],
     },
     {
       title: 'Leadership Excellence Award',
       issuer: 'NIAT × Ajeenkya DY Patil University', date: 'Aug 2026',
       body: 'For taking initiative, empowering others and collaborating to create real impact through leadership, learning and technology.',
+      photos: [{ src: '/awards/leadership.webp', alt: 'Receiving the Leadership Excellence Award certificate on stage' }],
     },
     {
       title: 'Central India Hackathon 3.0 finalist',
@@ -335,7 +341,8 @@ export const recognition = {
     {
       title: 'Cyber Minister',
       issuer: 'School Cabinet Award', date: '',
-      body: '',
+      body: 'Took charge as Cyber Minister of the school cabinet at the investiture ceremony.',
+      photos: [{ src: '/awards/cyber-minister.webp', alt: 'Investiture ceremony for the school cabinet' }],
     },
   ],
   // mark = short text in the middle of each round badge
