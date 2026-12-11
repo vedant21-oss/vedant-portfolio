@@ -39,6 +39,17 @@ export const profile = {
   ],
 };
 
+// "Now" strip in the About section. Edit these lines (and the month) whenever things change.
+export const now = {
+  updated: 'Dec 2026',
+  items: [
+    'Contributing to OpenTelemetry Go compile-time instrumentation',
+    'Shipping new features on Techify',
+    'Writing up the bugs I fix upstream',
+    'Open to internships and collaborations',
+  ],
+};
+
 export const ticker = [
   "LFX '26 Mentee @ OpenTelemetry", 'Founder @ Techify', "GSSoC '26", "Stanford Code in Place '26", 'Full-stack development', 'Open source', 'Next.js', 'TypeScript',
   'FastAPI', 'Go', 'Postgres + pgvector', 'Claude & Gemini APIs', 'Docker', 'Kubernetes', 'Testing',
@@ -97,6 +108,7 @@ export const projects = [
     role: 'Founder · design, engine, full stack',
     color: 'orange',
     image: '/projects/techify.webp',
+    preview: '/projects/techify.mp4',
     desc: 'Picks the right laptop or phone in India for your budget and use case. A scoring engine with 190+ unit tests ranks real devices and explains every pick in plain English, in English or Hindi.',
     problem: "Buying a laptop or phone in India means ten open tabs, spec sheets that don't map to what you'll actually do with the device, and reviews that contradict each other.",
     built: [
@@ -118,6 +130,7 @@ export const projects = [
     role: 'Solo hackathon submission',
     color: 'cream',
     image: '/projects/andhaar.webp',
+    preview: '/projects/andhaar.mp4',
     desc: 'Finds and hides Aadhaar, PAN, phone, card and email details in your files before you share them. Zero-trust and fully client-side: nothing ever leaves the browser.',
     problem: 'Student spreadsheets, clinical notes, support logs and resumes get emailed around full of personal data. One forwarded email leaks all of it, and most redaction tools want you to upload the file first.',
     built: [
@@ -138,6 +151,7 @@ export const projects = [
     role: 'Full stack',
     color: 'pink',
     image: '/projects/codeorbit.webp',
+    preview: '/projects/codeorbit.mp4',
     desc: 'A phone-first AI command center for developers. Snap a stack trace with the camera, get a root-cause analysis with diffs, and run your laptop’s test suite remotely over WebSockets.',
     problem: "When something breaks after hours you shouldn't need your laptop and a VPN just to read a stack trace or kick off a test run.",
     built: [
@@ -158,6 +172,7 @@ export const projects = [
     role: 'Team Dev Crew · full stack',
     color: 'ink',
     image: '/projects/creatorai.webp',
+    preview: '/projects/creatorai.mp4',
     desc: 'Upload video, audio, PDFs, slides and photos once; get posts, scripts, clips and thumbnails that cite exactly where each claim came from. RAG over every modality.',
     problem: 'Creators keep their raw material in a pile of formats: a lecture video, its slides, a podcast, whiteboard photos. Turning that into posts means hours of re-watching, and AI writers that skip the source make things up.',
     built: [
@@ -178,6 +193,7 @@ export const projects = [
     role: 'Full stack',
     color: 'orange',
     image: '/projects/trafficguard.webp',
+    preview: '/projects/trafficguard.mp4',
     desc: 'Traffic-risk heatmap and police deployment planner for 20 Nagpur junctions. Explainable risk scoring, budget-constrained officer allocation and an incident simulator.',
     problem: 'Traffic police have a fixed number of officers and a city of junctions whose risk changes by the hour. Deployment usually follows habit, not data.',
     built: [
@@ -198,6 +214,7 @@ export const projects = [
     role: 'Full stack',
     color: 'cream',
     image: '/projects/upchaar.webp',
+    preview: '/projects/upchaar.mp4',
     desc: 'Clinic management with role-based access for admins, doctors, receptionists and patients. Appointments, a live token queue, billing, and a Gemini chatbot in 9 Indian languages.',
     problem: 'Small clinics still run on paper registers and phone calls: patients wait without knowing their turn, and records live in three different places.',
     built: [

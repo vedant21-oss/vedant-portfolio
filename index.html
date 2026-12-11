@@ -149,11 +149,25 @@
           <span class="statement__line"><span class="mask"><span class="statement__lead">I build</span></span><span class="hl hl--cream">back.</span></span>
           <span class="statement__line"><span class="mask"><span class="statement__lead">I ship</span></span><span class="hl hl--pink">upstream.</span></span>
         </h2>
-        <p class="statement__copy" data-reveal>
-          I'm Vedant, a CS undergrad at NIAT in Pune who likes owning the whole path from database to pixel.
-          I've shipped six products this year, from a device recommender to a multimodal AI studio,
-          and as an LFX '26 mentee I work on OpenTelemetry's Go compile-time instrumentation.
-        </p>
+        <div class="statement__foot">
+          <figure class="reel" data-reveal>
+            <video class="reel__video" muted loop playsinline preload="none" poster="/media/intro-reel-poster.webp"
+              data-src="/media/intro-reel.mp4" aria-label="50-second video intro to Vedant's work"></video>
+            <span class="reel__tag mono">50s intro</span>
+            <button class="reel__sound mono" type="button" aria-pressed="false">Sound on ♪</button>
+          </figure>
+          <div class="statement__side">
+            <p class="statement__copy" data-reveal>
+              I'm Vedant, a CS undergrad at NIAT in Pune who likes owning the whole path from database to pixel.
+              I've shipped six products this year, from a device recommender to a multimodal AI studio,
+              and as an LFX '26 mentee I work on OpenTelemetry's Go compile-time instrumentation.
+            </p>
+            <div class="now" data-reveal>
+              <p class="now__head mono"><span class="now__dot" aria-hidden="true"></span>Now<span class="now__date" data-now-updated></span></p>
+              <ul class="now__list" id="now-list"></ul>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- STACK -->

@@ -1,12 +1,12 @@
 import { Draggable } from 'gsap/Draggable';
 import { InertiaPlugin } from 'gsap/InertiaPlugin';
 import {
-  initShell, gsap, ScrollTrigger, sfx, $, $$, esc, pad, reduceMotion,
+  initShell, gsap, ScrollTrigger, sfx, $, $$, esc, pad, reduceMotion, finePointer,
   splitChars, magnetic, reveals, navigate, scrollToTarget, getLenis,
 } from './shell.js';
 import {
   profile, stack, stats, projects, openSource, alsoContributed, experience, process,
-  education, recognition, gh, testimonials,
+  education, recognition, gh, testimonials, now,
 } from './data.js';
 
 gsap.registerPlugin(Draggable, InertiaPlugin);
@@ -18,6 +18,8 @@ function render() {
   $('[data-intro]').textContent = profile.intro;
   $('[data-project-count]').textContent = pad(projects.length);
   $$('[data-gh-merged]').forEach((el) => (el.textContent = gh.merged));
+  $('[data-now-updated]').textContent = `Updated ${now.updated}`;
+  $('#now-list').innerHTML = now.items.map((t, i) => `<li><span>${pad(i + 1)}</span>${esc(t)}</li>`).join('');
   if (testimonials.length) {
     $('#testimonials').hidden = false;
     $('#quote-list').innerHTML = testimonials
@@ -61,7 +63,9 @@ function render() {
         (p, i) => `
       <article class="card card--${p.color}" data-href="/work/${p.slug}/" data-cursor="View">
         <div class="card__meta mono"><span>${pad(i + 1)} — ${esc(p.year)}</span><span>${esc(p.tag)}</span></div>
-        <div class="card__media"><img src="${esc(p.image)}" alt="Screenshot of ${esc(p.title)}" loading="lazy" width="1440" height="900" /></div>
+        <div class="card__media"><img src="${esc(p.image)}" alt="Screenshot of ${esc(p.title)}" loading="lazy" width="1440" height="900" />${
+          p.preview ? `<video class="card__preview" muted loop playsinline preload="none" data-src="${esc(p.preview)}" aria-hidden="true"></video>` : ''
+        }</div>
         <h3 class="card__title"><a href="/work/${p.slug}/">${esc(p.title)}</a></h3>
         <p class="card__desc">${esc(p.desc)}</p>
         <div class="card__foot">
@@ -223,6 +227,57 @@ function cardLinks() {
       navigate(card.dataset.href);
     })
   );
+}
+
+// Hovering a project card plays a short muted loop of the live site over its screenshot.
+// Mouse-only: phones keep the still image and save the data.
+function cardPreviews() {
+  if (!finePointer || reduceMotion) return;
+  $$('.card[data-href]').forEach((card) => {
+    const video = $('.card__preview', card);
+    if (!video) return;
+    card.addEventListener('mouseenter', () => {
+      if (!video.src) video.src = video.dataset.src;
+      video.currentTime = 0;
+      video.play().then(() => card.classList.add('is-previewing')).catch(() => {});
+    });
+    card.addEventListener('mouseleave', () => {
+      card.classList.remove('is-previewing');
+      video.pause();
+    });
+  });
+}
+
+// The 50s intro reel in About: loads only when it gets close, plays muted while on screen,
+// pauses when scrolled away. Click the video to pause/play, the pill to toggle sound.
+function introReel() {
+  const video = $('.reel__video');
+  const btn = $('.reel__sound');
+  if (!video) return;
+  let wanted = !reduceMotion; // reduced motion: stay on the poster until clicked
+  const load = () => { if (!video.src) video.src = video.dataset.src; };
+  const setSound = (on) => {
+    video.muted = !on;
+    btn.setAttribute('aria-pressed', String(on));
+    btn.textContent = on ? 'Sound off ✕' : 'Sound on ♪';
+  };
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) load();
+  }, { rootMargin: '400px 0px' }).observe(video);
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && wanted) video.play().catch(() => {});
+    else if (!e.isIntersecting) { video.pause(); if (!video.muted) setSound(false); }
+  }, { threshold: 0.45 }).observe(video);
+  video.addEventListener('click', () => {
+    load();
+    if (video.paused) { wanted = true; video.play().catch(() => {}); }
+    else { wanted = false; video.pause(); }
+  });
+  btn.addEventListener('click', () => {
+    load();
+    setSound(video.muted);
+    if (video.paused) { wanted = true; video.play().catch(() => {}); }
+  });
 }
 
 // Hero photo: 3D tilt with depth, a colour spotlight that wanders (or follows the cursor),
@@ -585,6 +640,8 @@ render();
 copyEmail();
 contactForm();
 cardLinks();
+cardPreviews();
+introReel();
 photoViewer();
 const ready = initShell({ page: 'home' });
 
