@@ -1,5 +1,7 @@
 /* ───────────── Fonts (self-hosted, latin subset) ───────────── */
-@font-face { font-family: 'Bebas Neue'; src: url('/fonts/bebas-neue-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: optional; /* preloaded; never re-flows the big headings */ }
+@font-face { font-family: 'Bebas Neue'; src: url('/fonts/bebas-neue-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+/* Stand-in while Bebas loads: Arial scaled to Bebas's widths, so headings wrap the same and nothing jumps on swap. */
+@font-face { font-family: 'Bebas Fallback'; src: local('Arial'), local('ArialMT'), local('Helvetica'); size-adjust: 58.8%; ascent-override: 153%; descent-override: 51%; line-gap-override: 0%; }
 @font-face { font-family: 'Manrope'; src: url('/fonts/manrope-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Manrope'; src: url('/fonts/manrope-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Manrope'; src: url('/fonts/manrope-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
@@ -21,7 +23,7 @@
   --line: rgba(255, 255, 255, 0.12);
   --line-dark: rgba(17, 17, 17, 0.16);
 
-  --display: 'Bebas Neue', 'Arial Narrow', sans-serif;
+  --display: 'Bebas Neue', 'Bebas Fallback', 'Arial Narrow', sans-serif;
   --sans: 'Manrope', arial, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
 
