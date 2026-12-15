@@ -53,6 +53,7 @@ try {
   let previous = {};
   try { previous = JSON.parse(readFileSync(resolve(dir, 'github.json'), 'utf8')); } catch { /* first run */ }
   const contributions = (await contributionsThisYear().catch(() => null)) ?? previous.contributions ?? null;
+  const publicRepos = (await fetch(`https://api.github.com/users/${USER}`, { headers }).then((r) => (r.ok ? r.json() : null)).catch(() => null))?.public_repos ?? previous.publicRepos ?? null;
 
   const summary = {
     updated: new Date().toISOString().slice(0, 10),
@@ -60,6 +61,7 @@ try {
     byRepo,
     repos: new Set(all.map(repoOf)).size,
     contributions,
+    publicRepos,
   };
   writeFileSync(resolve(dir, 'prs.json'), JSON.stringify(prs, null, 2) + '\n');
   writeFileSync(resolve(dir, 'github.json'), JSON.stringify(summary, null, 2) + '\n');

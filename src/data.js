@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 //  All site content lives here. Edit this file, the page updates.
-//  Pulled from github.com/vedant21-oss on 2026-12-04.
+//  Pulled from github.com/vedant21-oss on 2026-12-16.
 //  Experience, education and recognition come from LinkedIn (Dec 2026).
 // ─────────────────────────────────────────────────────────────
 
@@ -10,11 +10,12 @@ const OTEL = 'open-telemetry/opentelemetry-go-compile-instrumentation';
 const prsIn = (repo, fallback) => github.byRepo?.[repo] ?? fallback;
 export const gh = {
   merged: github.merged ?? 52,
-  otel: prsIn(OTEL, 34),
+  otel: prsIn(OTEL, 34) + prsIn('open-telemetry/opentelemetry-go-compile-contrib', 0),
   sugar: prsIn('sugarlabs/musicblocks', 11),
   kitops: prsIn('kitops-ml/kitops', 3),
   skbase: prsIn('sktime/skbase', 1),
   repos: github.repos ?? 19,
+  publicRepos: github.publicRepos ?? 56,
   contributions: github.contributions ?? 398,
   updated: github.updated,
 };
@@ -241,6 +242,7 @@ export const openSource = [
     highlights: [
       'Added compile-time instrumentation for gofiber/fiber v2',
       'Moved the OpenAI and Anthropic GenAI instrumentations onto upstream semconv',
+      'Fixed how the Anthropic instrumentation records gen_ai.request.top_k (contrib repo)',
       'Wrote ADR 0006 on organizing the semconv telemetry contract',
       'Fixed panics, races and non-deterministic go.mod output across the toolchain',
     ],

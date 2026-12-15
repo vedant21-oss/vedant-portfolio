@@ -79,7 +79,7 @@ function render() {
       )
       .join('') +
     `<a class="card card--more" href="https://github.com/vedant21-oss?tab=repositories" target="_blank" rel="noopener">
-        <span class="mono muted">54 public repos</span>
+        <span class="mono muted">${gh.publicRepos} public repos</span>
         <span class="card__title display">More on<br/>GitHub ↗</span>
      </a>`;
 

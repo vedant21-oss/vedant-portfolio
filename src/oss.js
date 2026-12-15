@@ -6,6 +6,7 @@ import {
 
 const ORGS = {
   'open-telemetry/opentelemetry-go-compile-instrumentation': 'OpenTelemetry',
+  'open-telemetry/opentelemetry-go-compile-contrib': 'OpenTelemetry',
   'sugarlabs/musicblocks': 'Sugar Labs',
   'kitops-ml/kitops': 'KitOps',
 };

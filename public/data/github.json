@@ -1,7 +1,8 @@
 {
   "updated": "2026-12-15",
-  "merged": 54,
+  "merged": 55,
   "byRepo": {
+    "open-telemetry/opentelemetry-go-compile-contrib": 1,
     "sugarlabs/musicblocks": 13,
     "kitops-ml/kitops": 3,
     "open-telemetry/opentelemetry-go-compile-instrumentation": 34,
@@ -10,6 +11,7 @@
     "im-anishraj/arnio": 1,
     "sktime/skbase": 1
   },
-  "repos": 20,
-  "contributions": 405
+  "repos": 21,
+  "contributions": 418,
+  "publicRepos": 56
 }

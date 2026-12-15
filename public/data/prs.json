@@ -1,5 +1,11 @@
 [
   {
+    "repo": "open-telemetry/opentelemetry-go-compile-contrib",
+    "title": "fix(instrumentation/anthropic): record gen_ai.request.top_k as a double",
+    "url": "https://github.com/open-telemetry/opentelemetry-go-compile-contrib/pull/194",
+    "date": "2026-12-15"
+  },
+  {
     "repo": "sugarlabs/musicblocks",
     "title": "feat(planet): remember and show which project a remix came from",
     "url": "https://github.com/sugarlabs/musicblocks/pull/10684",
