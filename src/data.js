@@ -279,7 +279,7 @@ export const openSource = [
 ];
 
 export const alsoContributed = [
-  'Kubernetes', 'OpenYurt', 'PipeCD', 'Dart SDK', 'Meshery', 'Cognee', 'MetaCall', 'OpenEverest', 'urunc', 'arnio', 'ML-CaPsule',
+  'Kubernetes', 'p5.js', 'OpenYurt', 'PipeCD', 'Dart SDK', 'Meshery', 'Cognee', 'MetaCall', 'OpenEverest', 'urunc', 'arnio', 'ML-CaPsule',
 ];
 
 // From LinkedIn (Dec 2026). Newest and most relevant first.
