@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 //  All site content lives here. Edit this file, the page updates.
-//  Pulled from github.com/vedant21-oss on 2026-12-16.
+//  Pulled from github.com/vedant21-oss on 2026-12-20.
 //  Experience, education and recognition come from LinkedIn (Dec 2026).
 // ─────────────────────────────────────────────────────────────
 
@@ -11,8 +11,8 @@ const prsIn = (repo, fallback) => github.byRepo?.[repo] ?? fallback;
 export const gh = {
   merged: github.merged ?? 52,
   otel: prsIn(OTEL, 34) + prsIn('open-telemetry/opentelemetry-go-compile-contrib', 0),
-  sugar: prsIn('sugarlabs/musicblocks', 11),
-  kitops: prsIn('kitops-ml/kitops', 3),
+  sugar: prsIn('sugarlabs/musicblocks', 16),
+  kitops: prsIn('kitops-ml/kitops', 4),
   skbase: prsIn('sktime/skbase', 1),
   repos: github.repos ?? 19,
   publicRepos: github.publicRepos ?? 56,
@@ -256,6 +256,7 @@ export const openSource = [
     highlights: [
       'Made “Save as WAV” actually write a WAV file',
       'Gave mic recording its own recorder so exports stop breaking',
+      'Added a diff view between saved moments in git time travel',
       'Made the git time-travel and project-tracking UI translatable',
     ],
   },
@@ -268,6 +269,7 @@ export const openSource = [
     highlights: [
       'Stopped cache cleanup from deleting entries other commands still use',
       'Followed pagination when listing Hugging Face repo files',
+      'Stopped failed S3 downloads from leaving partial files behind',
     ],
   },
   {

@@ -1,5 +1,29 @@
 [
   {
+    "repo": "sugarlabs/musicblocks",
+    "title": "fix: get master ci green again after overlapping merges",
+    "url": "https://github.com/sugarlabs/musicblocks/pull/11244",
+    "date": "2026-12-19"
+  },
+  {
+    "repo": "sugarlabs/musicblocks",
+    "title": "feat(git): show what changed between saved moments in time travel",
+    "url": "https://github.com/sugarlabs/musicblocks/pull/10746",
+    "date": "2026-12-18"
+  },
+  {
+    "repo": "sugarlabs/musicblocks",
+    "title": "fix(git): keep the time travel path from running over moment text",
+    "url": "https://github.com/sugarlabs/musicblocks/pull/10957",
+    "date": "2026-12-17"
+  },
+  {
+    "repo": "kitops-ml/kitops",
+    "title": "fix(s3): don't leave a partial file when a download fails",
+    "url": "https://github.com/kitops-ml/kitops/pull/1328",
+    "date": "2026-12-16"
+  },
+  {
     "repo": "open-telemetry/opentelemetry-go-compile-contrib",
     "title": "fix(instrumentation/anthropic): record gen_ai.request.top_k as a double",
     "url": "https://github.com/open-telemetry/opentelemetry-go-compile-contrib/pull/194",
