@@ -1,6 +1,24 @@
 [
   {
     "repo": "sugarlabs/musicblocks",
+    "title": "fix(git): translate the default name for a saved moment",
+    "url": "https://github.com/sugarlabs/musicblocks/pull/11364",
+    "date": "2026-12-22"
+  },
+  {
+    "repo": "sugarlabs/musicblocks",
+    "title": "fix(planet): post messages to our own origin instead of \"*\"",
+    "url": "https://github.com/sugarlabs/musicblocks/pull/10101",
+    "date": "2026-12-22"
+  },
+  {
+    "repo": "open-telemetry/opentelemetry-go-compile-contrib",
+    "title": "refactor(instrumentation): use otelcconv keys in k8s, stripe and kafka",
+    "url": "https://github.com/open-telemetry/opentelemetry-go-compile-contrib/pull/198",
+    "date": "2026-12-21"
+  },
+  {
+    "repo": "sugarlabs/musicblocks",
     "title": "fix: get master ci green again after overlapping merges",
     "url": "https://github.com/sugarlabs/musicblocks/pull/11244",
     "date": "2026-12-19"

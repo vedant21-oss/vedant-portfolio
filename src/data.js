@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 //  All site content lives here. Edit this file, the page updates.
-//  Pulled from github.com/vedant21-oss on 2026-12-20.
+//  Pulled from github.com/vedant21-oss on 2026-12-23.
 //  Experience, education and recognition come from LinkedIn (Dec 2026).
 // ─────────────────────────────────────────────────────────────
 
@@ -10,8 +10,8 @@ const OTEL = 'open-telemetry/opentelemetry-go-compile-instrumentation';
 const prsIn = (repo, fallback) => github.byRepo?.[repo] ?? fallback;
 export const gh = {
   merged: github.merged ?? 52,
-  otel: prsIn(OTEL, 34) + prsIn('open-telemetry/opentelemetry-go-compile-contrib', 0),
-  sugar: prsIn('sugarlabs/musicblocks', 16),
+  otel: prsIn(OTEL, 34) + prsIn('open-telemetry/opentelemetry-go-compile-contrib', 2),
+  sugar: prsIn('sugarlabs/musicblocks', 18),
   kitops: prsIn('kitops-ml/kitops', 4),
   skbase: prsIn('sktime/skbase', 1),
   repos: github.repos ?? 19,
@@ -243,6 +243,7 @@ export const openSource = [
       'Added compile-time instrumentation for gofiber/fiber v2',
       'Moved the OpenAI and Anthropic GenAI instrumentations onto upstream semconv',
       'Fixed how the Anthropic instrumentation records gen_ai.request.top_k (contrib repo)',
+      'Moved the k8s, Stripe and Kafka instrumentations onto otelcconv keys (contrib repo)',
       'Wrote ADR 0006 on organizing the semconv telemetry contract',
       'Fixed panics, races and non-deterministic go.mod output across the toolchain',
     ],
@@ -258,6 +259,7 @@ export const openSource = [
       'Gave mic recording its own recorder so exports stop breaking',
       'Added a diff view between saved moments in git time travel',
       'Made the git time-travel and project-tracking UI translatable',
+      'Locked Planet messaging to its own origin instead of "*"',
     ],
   },
   {
