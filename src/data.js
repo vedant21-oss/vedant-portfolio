@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 //  All site content lives here. Edit this file, the page updates.
-//  Pulled from github.com/vedant21-oss on 2026-12-23.
+//  Pulled from github.com/vedant21-oss on 2026-12-24.
 //  Experience, education and recognition come from LinkedIn (Dec 2026).
 // ─────────────────────────────────────────────────────────────
 
@@ -11,7 +11,7 @@ const prsIn = (repo, fallback) => github.byRepo?.[repo] ?? fallback;
 export const gh = {
   merged: github.merged ?? 52,
   otel: prsIn(OTEL, 34) + prsIn('open-telemetry/opentelemetry-go-compile-contrib', 2),
-  sugar: prsIn('sugarlabs/musicblocks', 18),
+  sugar: prsIn('sugarlabs/musicblocks', 19) + prsIn('sugarlabs/po-utils', 1),
   kitops: prsIn('kitops-ml/kitops', 4),
   skbase: prsIn('sktime/skbase', 1),
   repos: github.repos ?? 19,
@@ -260,6 +260,7 @@ export const openSource = [
       'Added a diff view between saved moments in git time travel',
       'Made the git time-travel and project-tracking UI translatable',
       'Locked Planet messaging to its own origin instead of "*"',
+      'Made the translation scanner (po-utils) pick up activity, palette and lesson strings',
     ],
   },
   {
@@ -285,7 +286,7 @@ export const openSource = [
 ];
 
 export const alsoContributed = [
-  'Kubernetes', 'p5.js', 'OpenYurt', 'PipeCD', 'Dart SDK', 'Meshery', 'Cognee', 'MetaCall', 'OpenEverest', 'urunc', 'arnio', 'ML-CaPsule',
+  'Kubernetes', 'p5.js', 'checkpointctl', 'OpenYurt', 'PipeCD', 'Dart SDK', 'Meshery', 'Cognee', 'MetaCall', 'OpenEverest', 'urunc', 'arnio', 'ML-CaPsule',
 ];
 
 // From LinkedIn (Dec 2026). Newest and most relevant first.
@@ -312,7 +313,7 @@ export const experience = [
     when: 'Oct 2026 — Now',
     title: 'Sugar Labs',
     role: 'Open-source contributor',
-    body: `${gh.sugar} merged PRs to Music Blocks covering audio export, error handling and internationalization.`,
+    body: `${gh.sugar} merged PRs to Music Blocks and its translation tooling, covering audio export, error handling and internationalization.`,
   },
   {
     when: '2026',
@@ -581,7 +582,7 @@ export const skills = [
     usedIn: [],
     oss: [
       { label: 'All merged PRs', count: gh.merged, org: 'All' },
-      { label: 'Sugar Labs Music Blocks', count: gh.sugar, org: 'Sugar Labs' },
+      { label: 'Sugar Labs', count: gh.sugar, org: 'Sugar Labs' },
     ],
   },
 ];

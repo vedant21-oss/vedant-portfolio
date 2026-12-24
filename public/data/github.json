@@ -1,8 +1,10 @@
 {
-  "updated": "2026-12-23",
-  "merged": 62,
+  "updated": "2026-12-24",
+  "merged": 65,
   "byRepo": {
-    "sugarlabs/musicblocks": 18,
+    "sugarlabs/po-utils": 1,
+    "checkpoint-restore/checkpointctl": 1,
+    "sugarlabs/musicblocks": 19,
     "open-telemetry/opentelemetry-go-compile-contrib": 2,
     "kitops-ml/kitops": 4,
     "open-telemetry/opentelemetry-go-compile-instrumentation": 34,
@@ -11,7 +13,7 @@
     "im-anishraj/arnio": 1,
     "sktime/skbase": 1
   },
-  "repos": 23,
-  "contributions": 449,
-  "publicRepos": 58
+  "repos": 24,
+  "contributions": 462,
+  "publicRepos": 59
 }

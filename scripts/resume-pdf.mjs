@@ -78,9 +78,9 @@ ${projs.map((p) => `<div class="item"><div class="row"><b>${esc(p.title)} <span 
     <h2>Open source</h2>
     <ul>
       <li><b>OpenTelemetry Go</b>: ${d.gh.otel} merged PRs (gofiber instrumentation, GenAI semconv, ADRs, toolchain fixes)</li>
-      <li><b>Sugar Labs Music Blocks</b>: ${d.gh.sugar} merged PRs (WAV export, audio, i18n)</li>
+      <li><b>Sugar Labs</b>: ${d.gh.sugar} merged PRs to Music Blocks and po-utils (WAV export, audio, i18n)</li>
       <li><b>KitOps (CNCF)</b>: ${d.gh.kitops} merged PRs (cache safety, Hugging Face pagination)</li>
-      <li>Also: sktime, arnio, ML-CaPsule; PRs to Kubernetes, OpenYurt, PipeCD, Dart SDK</li>
+      <li>Also: sktime, checkpointctl, arnio, ML-CaPsule; PRs to Kubernetes, OpenYurt, PipeCD, Dart SDK</li>
     </ul>
     <h2>Awards</h2>
     <ul>${d.recognition.awards.slice(0, 3).map((a) => `<li><b>${esc(a.title)}</b>, ${esc(a.issuer)}${a.date ? ` (${esc(a.date)})` : ''}</li>`).join('')}</ul>

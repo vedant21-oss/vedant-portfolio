@@ -1,5 +1,23 @@
 [
   {
+    "repo": "sugarlabs/po-utils",
+    "title": "fix: scan js/activity, js/palette and js/practiceLessons for strings",
+    "url": "https://github.com/sugarlabs/po-utils/pull/5",
+    "date": "2026-12-24"
+  },
+  {
+    "repo": "checkpoint-restore/checkpointctl",
+    "title": "build: fail when the checkpoint annotations cannot be set",
+    "url": "https://github.com/checkpoint-restore/checkpointctl/pull/271",
+    "date": "2026-12-23"
+  },
+  {
+    "repo": "sugarlabs/musicblocks",
+    "title": "test(codemap): wait for the theme menu to close before opening it again",
+    "url": "https://github.com/sugarlabs/musicblocks/pull/11560",
+    "date": "2026-12-23"
+  },
+  {
     "repo": "sugarlabs/musicblocks",
     "title": "fix(git): translate the default name for a saved moment",
     "url": "https://github.com/sugarlabs/musicblocks/pull/11364",
